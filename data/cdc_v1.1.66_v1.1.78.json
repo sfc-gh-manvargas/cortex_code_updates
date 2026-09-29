@@ -1,0 +1,104 @@
+{
+  "detected_date": "2026-08-31",
+  "from_version": "1.1.66",
+  "to_version": "1.1.78",
+  "cli_version": "1.1.78",
+  "channel": "stable",
+  "changes": [
+    {
+      "skill_name": "agent-studio",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "automation",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "business-ontology",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "cortex-sense",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "cost-intelligence",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "data-governance",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "data-quality",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "dynamic-tables-apply-recommendations",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "intent-driven-governance",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "interactive",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "lineage",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "listing-observability",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "native-app-provider",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "provider-onboarding-v2",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "sar-actions-desktop",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "share-skill-and-plugin",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "snowflake-apps",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "spark-migration",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "workspaces",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    }
+  ]
+}

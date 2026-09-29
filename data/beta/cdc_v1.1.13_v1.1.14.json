@@ -1,0 +1,14 @@
+{
+  "detected_date": "2026-06-19",
+  "from_version": "1.1.13",
+  "to_version": "1.1.14",
+  "cli_version": "1.1.14",
+  "channel": "beta",
+  "changes": [
+    {
+      "skill_name": "sql-author",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    }
+  ]
+}

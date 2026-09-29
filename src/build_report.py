@@ -42,8 +42,32 @@ SNAPSHOT_PATTERN = re.compile(r"^skills_v([\d.]+)\.json$")
 PLUGIN_SNAPSHOT_PATTERN = re.compile(r"^plugins_v([\d.]+)\.json$")
 
 
+def _version_key(v: str) -> tuple[int, ...]:
+    return tuple(int(x) for x in re.findall(r"\d+", v))
+
+
+def _snapshot_sort_key(path: Path) -> tuple[int, ...]:
+    m = SNAPSHOT_PATTERN.match(path.name) or PLUGIN_SNAPSHOT_PATTERN.match(path.name)
+    return _version_key(m.group(1)) if m else ()
+
+
+def _cdc_sort_key(path: Path) -> tuple[tuple[int, ...], tuple[int, ...]]:
+    m = re.match(r"^cdc_v([\d.]+)_v([\d.]+)\.json$", path.name)
+    if m:
+        return (_version_key(m.group(2)), _version_key(m.group(1)))
+    m2 = re.match(r"^cdc_v([\d.]+)\.json$", path.name)
+    if m2:
+        return (_version_key(m2.group(1)), ())
+    return ((), ())
+
+
+def _new_file_sort_key(path: Path) -> tuple[int, ...]:
+    m = re.search(r"_v([\d.]+)\.json$", path.name)
+    return _version_key(m.group(1)) if m else ()
+
+
 def load_change_history(data_dir: Path) -> list[dict]:
-    snapshots = sorted(f for f in data_dir.glob("skills_v*.json") if SNAPSHOT_PATTERN.match(f.name))
+    snapshots = sorted((f for f in data_dir.glob("skills_v*.json") if SNAPSHOT_PATTERN.match(f.name)), key=_snapshot_sort_key)
     if not snapshots:
         return []
 
@@ -65,7 +89,7 @@ def load_change_history(data_dir: Path) -> list[dict]:
             "modified": [],
         })
 
-    cdc_files = sorted(data_dir.glob("cdc_v*_v*.json"))
+    cdc_files = sorted(data_dir.glob("cdc_v*_v*.json"), key=_cdc_sort_key)
     for cdc_path in cdc_files:
         with open(cdc_path) as f:
             cdc = json.load(f)
@@ -105,7 +129,7 @@ def load_change_history(data_dir: Path) -> list[dict]:
 
 
 def _load_latest_snapshot(data_dir: Path) -> list[dict] | None:
-    snapshots = sorted((f for f in data_dir.glob("skills_v*.json") if SNAPSHOT_PATTERN.match(f.name)), reverse=True)
+    snapshots = sorted((f for f in data_dir.glob("skills_v*.json") if SNAPSHOT_PATTERN.match(f.name)), key=_snapshot_sort_key, reverse=True)
     if not snapshots:
         return None
     with open(snapshots[0]) as f:
@@ -113,12 +137,12 @@ def _load_latest_snapshot(data_dir: Path) -> list[dict] | None:
 
 
 def load_weekly_json(data_dir: Path) -> dict:
-    candidates = sorted(data_dir.glob("new_skills_v*.json"), reverse=True)
+    candidates = sorted(data_dir.glob("new_skills_v*.json"), key=_new_file_sort_key, reverse=True)
     if not candidates:
         snapshot = _load_latest_snapshot(data_dir)
         cli_version = ""
         if snapshot:
-            snapshots = sorted((f for f in data_dir.glob("skills_v*.json") if SNAPSHOT_PATTERN.match(f.name)), reverse=True)
+            snapshots = sorted((f for f in data_dir.glob("skills_v*.json") if SNAPSHOT_PATTERN.match(f.name)), key=_snapshot_sort_key, reverse=True)
             if snapshots:
                 with open(snapshots[0]) as f:
                     cli_version = json.load(f).get("cli_version", "")
@@ -168,8 +192,9 @@ def _load_snapshot_map(path: Path) -> dict[str, str]:
 
 def _build_diff_map(data_dir: Path) -> dict[str, dict[str, tuple[str, str]]]:
     snapshots = sorted(
-        f for f in data_dir.glob("*_v*.json")
-        if SNAPSHOT_PATTERN.match(f.name) or PLUGIN_SNAPSHOT_PATTERN.match(f.name)
+        (f for f in data_dir.glob("*_v*.json")
+        if SNAPSHOT_PATTERN.match(f.name) or PLUGIN_SNAPSHOT_PATTERN.match(f.name)),
+        key=_snapshot_sort_key,
     )
     diff_map: dict[str, dict[str, tuple[str, str]]] = {}
     for i in range(1, len(snapshots)):
@@ -191,7 +216,7 @@ def _build_diff_map(data_dir: Path) -> dict[str, dict[str, tuple[str, str]]]:
 def load_cdc_changes(date_of: str, data_dir: Path, name_key: str = "skill_name") -> dict:
     result = {"new": [], "modified": [], "deleted": []}
     desc_map = _build_description_map(data_dir)
-    for cdc_file in sorted(data_dir.glob("cdc_v*.json"), reverse=True):
+    for cdc_file in sorted(data_dir.glob("cdc_v*.json"), key=_cdc_sort_key, reverse=True):
         with open(cdc_file) as f:
             cdc = json.load(f)
         for change in cdc.get("changes", []):
@@ -211,7 +236,7 @@ def load_cdc_entries(data_dir: Path, name_key: str = "skill_name") -> list[dict]
     entries = []
     desc_map = _build_description_map(data_dir)
     diff_map = _build_diff_map(data_dir)
-    for cdc_file in sorted(data_dir.glob("cdc_v*.json"), reverse=True):
+    for cdc_file in sorted(data_dir.glob("cdc_v*.json"), key=_cdc_sort_key, reverse=True):
         with open(cdc_file) as f:
             cdc = json.load(f)
         cdc_date = cdc.get("detected_date", "")
@@ -569,6 +594,7 @@ def render_email_html(data: dict, history: list[dict] | None = None, is_beta: bo
 def load_plugin_data(data_dir: Path) -> dict:
     snapshots = sorted(
         (f for f in data_dir.glob("plugins_v*.json") if PLUGIN_SNAPSHOT_PATTERN.match(f.name)),
+        key=_snapshot_sort_key,
         reverse=True,
     )
     cli_version = ""
@@ -577,7 +603,7 @@ def load_plugin_data(data_dir: Path) -> dict:
             snap_data = json.load(f)
         cli_version = snap_data.get("cli_version", "")
 
-    candidates = sorted(data_dir.glob("new_plugins_v*.json"), reverse=True)
+    candidates = sorted(data_dir.glob("new_plugins_v*.json"), key=_new_file_sort_key, reverse=True)
     if not candidates:
         return {"new_skills": [], "deleted_skills": [], "modified_skills": [], "count": 0, "cli_version": cli_version, "date_of": ""}
 

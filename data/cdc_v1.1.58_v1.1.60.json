@@ -1,0 +1,19 @@
+{
+  "detected_date": "2026-08-06",
+  "from_version": "1.1.58",
+  "to_version": "1.1.60",
+  "cli_version": "1.1.60",
+  "channel": "stable",
+  "changes": [
+    {
+      "skill_name": "business-ontology",
+      "action": "DELETED",
+      "detail": null
+    },
+    {
+      "skill_name": "cortex-sense",
+      "action": "DELETED",
+      "detail": null
+    }
+  ]
+}

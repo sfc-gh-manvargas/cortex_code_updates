@@ -1,0 +1,14 @@
+{
+  "date_of": "2026-07-08",
+  "from_version": "1.1.27",
+  "to_version": "1.1.31",
+  "cli_version": "1.1.31",
+  "channel": "beta",
+  "new_skills": [
+    {
+      "name": "find-skill-and-plugin",
+      "description": "Find, add, check, or update Cortex Code catalog skills and plugins before using them. Use when the user asks to search \"the catalog\" (even without specifying skill or plugin), discover available skills or plugins, install a catalog skill or plugin, make an uninstalled `/skill` or `$skill` usable, search the skill or plugin marketplace/catalog, check whether installed skills or plugins have updates, or update skills and plugins from the catalog, stage, GitHub, or tarball sources. Do not use this for public Snowflake Marketplace datasets or apps; use marketplace-search for third-party data/product listings."
+    }
+  ],
+  "count": 1
+}

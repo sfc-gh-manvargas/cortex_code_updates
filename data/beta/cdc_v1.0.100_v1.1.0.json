@@ -1,0 +1,19 @@
+{
+  "detected_date": "2026-05-28",
+  "from_version": "1.0.100",
+  "to_version": "1.1.0",
+  "cli_version": "1.1.0",
+  "channel": "beta",
+  "changes": [
+    {
+      "skill_name": "marketplace-search",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "trust-center",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "detected_date": "2026-09-08",
+  "from_version": "1.1.79",
+  "to_version": "1.1.84",
+  "cli_version": "1.1.84",
+  "channel": "beta",
+  "changes": [
+    {
+      "skill_name": "data-cleanrooms",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "data-quality",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "lineage",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "native-app-provider",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    }
+  ]
+}

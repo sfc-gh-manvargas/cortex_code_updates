@@ -2,7 +2,7 @@
   "date_of": "2026-04-18",
   "from_version": "1.0.58",
   "to_version": "1.0.60",
-  "cli_version": "1.0.60",
+  "cli_version": "1.0.60+035329.729320cf3330",
   "channel": "stable",
   "new_skills": [
     {
@@ -11,7 +11,7 @@
     },
     {
       "name": "migration-guide",
-      "description": ""
+      "description": null
     },
     {
       "name": "setup-snowflake-sso",

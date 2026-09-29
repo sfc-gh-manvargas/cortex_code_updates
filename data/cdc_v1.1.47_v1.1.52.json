@@ -1,0 +1,39 @@
+{
+  "detected_date": "2026-07-24",
+  "from_version": "1.1.47",
+  "to_version": "1.1.52",
+  "cli_version": "1.1.52",
+  "channel": "stable",
+  "changes": [
+    {
+      "skill_name": "data-cleanrooms",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "find-skill-and-plugin",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "guardrails-guide",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "iceberg",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "machine-learning",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "workspaces",
+      "action": "NEW",
+      "detail": null
+    }
+  ]
+}

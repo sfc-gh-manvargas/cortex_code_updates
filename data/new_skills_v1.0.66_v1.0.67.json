@@ -2,7 +2,7 @@
   "date_of": "2026-04-22",
   "from_version": "1.0.66",
   "to_version": "1.0.67",
-  "cli_version": "1.0.67",
+  "cli_version": "1.0.67+201408.985a9f88c8e3",
   "channel": "stable",
   "new_skills": [],
   "count": 0

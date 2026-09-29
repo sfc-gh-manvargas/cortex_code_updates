@@ -1,0 +1,14 @@
+{
+  "date_of": "2026-09-14",
+  "from_version": "1.1.87",
+  "to_version": "1.1.89",
+  "cli_version": "1.1.89",
+  "channel": "beta",
+  "new_skills": [
+    {
+      "name": "manage-zerocopy-salesforce",
+      "description": "Manage the end-to-end lifecycle of the Salesforce Data Cloud <=> Snowflake Zero-Copy Connector. Use when: setting up a new Salesforce zerocopy connector, consuming Salesforce Data Cloud data as catalog-linked databases in Snowflake, analyzing DLO/DMO/CIO data from Salesforce, or troubleshooting connector state errors and CLD issues. Note: publish-back (share Snowflake data to Salesforce) is not supported for the Salesforce partner type. Triggers: Salesforce zerocopy, Salesforce Data Cloud connector, Salesforce CLD, Salesforce DLO, Salesforce DMO, Salesforce CIO, zerocopy connector Salesforce, Salesforce catalog-linked database, Salesforce enrollment, Salesforce share."
+    }
+  ],
+  "count": 1
+}

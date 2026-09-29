@@ -1,0 +1,18 @@
+{
+  "date_of": "2026-08-03",
+  "from_version": "1.1.53",
+  "to_version": "1.1.56",
+  "cli_version": "1.1.56",
+  "channel": "beta",
+  "new_skills": [
+    {
+      "name": "sar-actions-desktop",
+      "description": "Desktop/CLI environment for building Snowflake Apps in CoCo Desktop on a local machine with a full shell, the `snow` CLI, and `npm`. Load this alongside the `snowflake-apps` skill for ANY Snowflake App request on the desktop: create, scaffold, build, develop, run locally, deploy, publish, operate, monitor, or troubleshoot. A Snowflake App is a web application (typically Next.js) deployed to SPCS via `snow app` \u2014 NOT a Streamlit app or Native App. Triggers: build me an app, new app, scaffold, web app, dashboard, data app, deploy my app, push to snowflake, ship it, deploy failed, run locally, develop, app logs, app status, app.yml, snowflake-app."
+    },
+    {
+      "name": "snowflake-publish-report",
+      "description": "Publish a local HTML report file as a shareable Snowflake Intelligence (Cowork) report artifact from Cortex Code. Copies the HTML into the user's workspace (an editable copy) and creates the report artifact linked back to it, so the \"edit\" button opens the workspace copy. Use after authoring an HTML report, or whenever the user asks to publish or share one. Triggers: publish report, publish the html, publish this report, share report, publish to snowflake intelligence, publish to cowork, share to cowork, publish as a snowflake intelligence / cowork report."
+    }
+  ],
+  "count": 2
+}
