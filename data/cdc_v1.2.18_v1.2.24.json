@@ -1,0 +1,69 @@
+{
+  "detected_date": "2026-10-23",
+  "from_version": "1.2.18",
+  "to_version": "1.2.24",
+  "cli_version": "1.2.24",
+  "channel": "stable",
+  "changes": [
+    {
+      "skill_name": "build-app",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "business-ontology",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "cortex-code-guide",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "data-cleanrooms",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "data-quality",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "dbt-projects-on-snowflake",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "metadata-connections",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "share-skill-and-plugin",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "snowflake-apps",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "suggest-sv-materializations",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "warehouse",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "workload-performance-analysis",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    }
+  ]
+}
