@@ -1,0 +1,22 @@
+{
+  "date_of": "2026-11-20",
+  "from_version": "1.2.46",
+  "to_version": "1.2.56",
+  "cli_version": "1.2.56",
+  "channel": "stable",
+  "new_skills": [
+    {
+      "name": "intent-based-access-analysis",
+      "description": "Answers Snowflake RBAC effective-access, separation-of-duties, privileged-access and unassigned-role questions with Kavach's verified results: which users can perform a privilege/operation/action on a table, schema or database; which roles can do so without holding an approved role; and which tables a role or user can act on within a database or schema. Read-only analysis of the account snapshot; never changes grants. Requires the Kavach tools (kavach_ensureSandbox, kavach_callSandboxTool); without them use access-troubleshooter. Triggers: /intent-based-access-analysis, separation of duties, conflicting roles, admin roles, unassigned roles, who can access, who has SELECT, which users can read this table, which roles can access without approved role, which tables can role access, verified access check, Verified Shield, operation check."
+    },
+    {
+      "name": "marketplace-listing-catalog-query",
+      "description": "Answer questions about the whole Snowflake Marketplace catalog with SQL over `INFORMATION_SCHEMA.AVAILABLE_LISTINGS`, and export listings to CSV, JSON or a table.\nUse when the user asks about the catalog as a whole rather than for the best listing for a need: counts, percentages and breakdowns (by category, product type, access type, provider, region or compliance badge), recently published or updated listings, filters on listing attributes (region, auto-fulfillment, update frequency, access type), exhaustive lists, and exports, including exporting the results of a marketplace search. Covers internal (organization) listings too. Also use when a task, alert or automation needs a catalog snapshot or a \"new since last check\" query.\nDo not use for: finding or recommending listings for a data need, popularity or \"most downloaded\" asks, vendor or brand lookups (use marketplace-search); details of one named listing (use get-marketplace-listing-details); installing a listing; counts of objects in the user's own databases; or a provider's own published listings."
+    },
+    {
+      "name": "pipeline-builder",
+      "description": "**AUTO-TRIGGER** this skill for ALL requests involving: orchestrating notebooks, scheduling ML jobs, creating task pipelines, building task DAGs, notebook orchestration, ML job orchestration, task dependencies, scheduled notebook execution, notebook pipeline, ML pipeline, train model on schedule, run notebook periodically, automate notebook, dbt pipeline step, type: dbt, dbt node in pipeline.yml, task graph, DAG builder, Pipeline Builder, code bundles, pipeline.yml, and running, retrying, cancelling, pausing, resuming or checking the runs of a task graph. This is the PRIMARY skill for DCM pipeline/task orchestration: use it even if the user does not mention DCM or Pipeline Builder by name. Do NOT use this skill for a standalone CREATE TASK that only runs EXECUTE DBT PROJECT \u2014 that is data-engineering/dbt-projects-on-snowflake/schedule."
+    }
+  ],
+  "count": 3
+}
