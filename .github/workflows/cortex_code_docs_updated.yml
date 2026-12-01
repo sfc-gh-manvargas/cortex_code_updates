@@ -132,6 +132,9 @@ jobs:
       - name: Generate CDC docs (plugins beta)
         run: uv run python src/build_report.py --plugins-beta
 
+      - name: Generate Current and Animations pages
+        run: uv run python src/build_report.py --current
+
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"

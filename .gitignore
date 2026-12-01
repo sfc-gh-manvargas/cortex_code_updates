@@ -6,4 +6,13 @@ src/build_history.py
 data/history/
 .DS_Store
 src/ingest_local_versions.py
-.snowflake/
+.snowflake/docs/animations/*/anim/out/
+
+# animations: only publish html pages, mp4 and gif
+docs/animations/**
+!docs/animations/**/
+!docs/animations/index.html
+!docs/animations/doc_intelligence/index.html
+!docs/animations/*/outputs/index.html
+!docs/animations/**/*.mp4
+!docs/animations/**/*.gif

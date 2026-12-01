@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document Intelligence</title>
+<style>
+body{margin:0;background:#F5F5F5;font-family:Arial,sans-serif;color:#262626;}
+.wrap{max-width:980px;margin:24px auto;background:#FFFFFF;border:1px solid #C8C8C8;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.06);overflow:hidden;}
+.hdr{padding:24px;background:#11567F;border-bottom:3px solid #29B5E8;}
+.hdr-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.hdr h1{margin:0;color:#fff;font-size:22px;letter-spacing:1px;}
+.hdr p{margin:6px 0 0;color:#FFFFFFCC;font-size:12px;}
+.hdr a.back{padding:4px 10px;font-size:11px;font-weight:bold;text-decoration:none;border:1px solid #71D3DC;border-radius:4px;color:#71D3DC;}
+.body{padding:20px 24px 24px;}
+.foot{padding:12px 24px;border-top:1px solid #C8C8C8;font-size:11px;color:#717171;}
+.intro{font-size:13px;margin:0 0 16px;line-height:1.5;}
+.sec{border:1px solid #29B5E8;background:#F0FAFE;border-radius:6px;padding:16px;margin-bottom:16px;}
+.eb{font-size:11px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;color:#29B5E8;}
+.at{font-weight:bold;font-size:15px;color:#11567F;margin:4px 0 10px;}
+video{width:100%;aspect-ratio:16/9;border-radius:6px;background:#000;display:block;}
+.cap{font-size:12px;line-height:1.5;margin:10px 0 0;}
+pre{margin:10px 0 0;background:#fff;border:1px solid #C8C8C8;border-radius:6px;padding:10px 12px;font-size:11px;overflow:auto;color:#11567F;}
+code{font-size:11px;background:rgba(41,181,232,.12);color:#11567F;padding:1px 5px;border-radius:4px;}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;}
+.card{background:#fff;border:1px solid #C8C8C8;border-radius:6px;padding:12px;font-size:12px;line-height:1.5;}
+.card h3{margin:0 0 6px;font-size:13px;color:#11567F;}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:16px;}
+th,td{text-align:left;padding:8px 10px;border:1px solid #C8C8C8;vertical-align:top;}
+th{background:#11567F;color:#fff;}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:16px;}
+.grid .sec{margin-bottom:0;}
+@media(max-width:700px){.grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hdr"><div class="hdr-row"><h1>Document Intelligence</h1><a class="back" href="../../index.html">&larr; Animations</a></div><p>Extract, parse, classify and visually read documents on Snowflake stages with Cortex AI functions</p></div>
+<div class="body">
+<p class="intro">Six short clips, one per idea. Route by what you want to do, then pick the matching function.</p>
+<div class="grid">
+<div class="sec"><div class="eb">Step 1 of 6 &middot; What to use</div><div class="at">Pick the right function</div><video src="media/pick-function.mp4" muted playsinline preload="metadata" controls></video><p class="cap">Route by what you want to do, not by how many files you have. A big one-time batch still belongs to a single function.</p></div>
+<div class="sec"><div class="eb">Step 2 of 6 &middot; AI_EXTRACT</div><div class="at">Named fields, JSON or tables</div><video src="media/ai-extract.mp4" muted playsinline preload="metadata" controls></video><p class="cap">Named fields, values, JSON or tables from invoices, forms and contracts.</p><pre>SELECT AI_EXTRACT(
+  file => TO_FILE('@db.schema.docs', 'invoice.pdf'),
+  responseFormat => ['invoice_number', 'total']
+):response;</pre></div>
+<div class="sec"><div class="eb">Step 3 of 6 &middot; AI_PARSE_DOCUMENT</div><div class="at">Full text, OCR or layout</div><video src="media/ai-parse.mp4" muted playsinline preload="metadata" controls></video><p class="cap">Full text, OCR for scans, or layout mode that keeps tables and headers as Markdown.</p><pre>SELECT AI_PARSE_DOCUMENT(
+  TO_FILE('@stage', 'report.pdf'),
+  {'mode': 'LAYOUT'}
+):content::STRING;</pre></div>
+<div class="sec"><div class="eb">Step 4 of 6 &middot; AI_CLASSIFY</div><div class="at">Sort or triage by type</div><video src="media/ai-classify.mp4" muted playsinline preload="metadata" controls></video><p class="cap">Images classify directly; PDF, DOCX and PPTX are parsed first, then classified.</p><pre>AI_CLASSIFY(text, ['invoice','contract','receipt'])
+  :labels[0]::VARCHAR</pre></div>
+<div class="sec"><div class="eb">Step 5 of 6 &middot; AI_COMPLETE with vision</div><div class="at">Charts and drawings</div><video src="media/ai-vision.mp4" muted playsinline preload="metadata" controls></video><p class="cap">Blueprints, schematics, charts and graphs need a vision model, so use AI_COMPLETE with a file, even when you name specific fields.</p><pre>SELECT AI_COMPLETE(
+  'claude-sonnet-5-5',
+  'Analyze this chart and extract all data points.',
+  TO_FILE('@db.schema.stage', 'chart.png')
+);</pre></div>
+<div class="sec"><div class="eb">Step 6 of 6 &middot; Fine-tune</div><div class="at">Fine-tune arctic-extract</div><video src="media/fine-tune.mp4" muted playsinline preload="metadata" controls></video><p class="cap">Train on your own labeled documents when general extraction is not accurate enough for your forms. Bars in the clip are illustrative.</p></div>
+</div>
+
+<div class="sec"><div class="eb">Routing cheat sheet</div><div class="at">Pick the function from the shape of the work</div>
+<table>
+<tr><th>You want</th><th>Function</th></tr>
+<tr><td>Specific named fields, JSON, tables, line items</td><td><code>AI_EXTRACT</code></td></tr>
+<tr><td>Full text, all content, OCR of scans</td><td><code>AI_PARSE_DOCUMENT</code></td></tr>
+<tr><td>Sort or triage files by type</td><td><code>AI_CLASSIFY</code></td></tr>
+<tr><td>Interpret a chart, diagram, blueprint or drawing</td><td><code>AI_COMPLETE</code> with a vision model</td></tr>
+<tr><td>Chain several functions, or keep outputs fresh as files land</td><td>Build a pipeline (stream, task, dynamic tables)</td></tr>
+<tr><td>Better accuracy on your own forms</td><td>Fine-tune arctic-extract</td></tr>
+</table></div>
+<div class="sec"><div class="eb">Best practices</div><div class="at">Habits that keep queries correct</div><div class="cols">
+<div class="card"><h3>Stage path and filename are separate</h3><code>TO_FILE('@db.schema.stage', 'file.pdf')</code>. Never one concatenated path; use only the filename, not the folder prefix from LIST.</div>
+<div class="card"><h3>Use AI_ names without a prefix</h3>Call <code>AI_EXTRACT</code>, not the <code>SNOWFLAKE.CORTEX</code> namespaced form.</div>
+<div class="card"><h3>Read before you write</h3>Check the function reference before writing SQL, then compile-validate every statement before running it.</div>
+<div class="card"><h3>Vision for visuals</h3>Drawings and charts go to AI_COMPLETE with a vision model. Use AI_CLASSIFY only to triage by type.</div>
+<div class="card"><h3>Data stays in Snowflake</h3>All functions run in Snowflake and work in SELECT, WHERE and JOIN clauses. Batch for best throughput.</div>
+<div class="card"><h3>Pipelines are a separate job</h3>One-off task: one function. Multi-function flows or continuous ingestion: use the pipeline builder.</div>
+</div><p class="cap">Cost: check current credit rates in the Snowflake documentation before running any AI function over a large batch.</p></div>
+</div>
+<div class="foot">Skill: <code>document-intelligence</code> &middot; Extract, parse, classify, read</div>
+</div>
+</body>
+</html>
