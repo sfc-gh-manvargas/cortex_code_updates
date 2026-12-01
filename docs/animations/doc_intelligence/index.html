@@ -37,23 +37,23 @@ th{background:#11567F;color:#fff;}
 <div class="body">
 <p class="intro">Six short clips, one per idea. Route by what you want to do, then pick the matching function.</p>
 <div class="grid">
-<div class="sec"><div class="eb">Step 1 of 6 &middot; What to use</div><div class="at">Pick the right function</div><video src="media/pick-function.mp4" poster="media/pick-function.png" muted playsinline preload="metadata" controls></video><p class="cap">Route by what you want to do, not by how many files you have. A big one-time batch still belongs to a single function.</p></div>
-<div class="sec"><div class="eb">Step 2 of 6 &middot; AI_EXTRACT</div><div class="at">Named fields, JSON or tables</div><video src="media/ai-extract.mp4" poster="media/ai-extract.png" muted playsinline preload="metadata" controls></video><p class="cap">Named fields, values, JSON or tables from invoices, forms and contracts.</p><pre>SELECT AI_EXTRACT(
+<div class="sec"><div class="eb">Step 1 of 6 &middot; What to use</div><div class="at">Pick the right function</div><video src="media/pick-function.mp4" muted playsinline preload="metadata" controls></video><p class="cap">Route by what you want to do, not by how many files you have. A big one-time batch still belongs to a single function.</p></div>
+<div class="sec"><div class="eb">Step 2 of 6 &middot; AI_EXTRACT</div><div class="at">Named fields, JSON or tables</div><video src="media/ai-extract.mp4" muted playsinline preload="metadata" controls></video><p class="cap">Named fields, values, JSON or tables from invoices, forms and contracts.</p><pre>SELECT AI_EXTRACT(
   file => TO_FILE('@db.schema.docs', 'invoice.pdf'),
   responseFormat => ['invoice_number', 'total']
 ):response;</pre></div>
-<div class="sec"><div class="eb">Step 3 of 6 &middot; AI_PARSE_DOCUMENT</div><div class="at">Full text, OCR or layout</div><video src="media/ai-parse.mp4" poster="media/ai-parse.png" muted playsinline preload="metadata" controls></video><p class="cap">Full text, OCR for scans, or layout mode that keeps tables and headers as Markdown.</p><pre>SELECT AI_PARSE_DOCUMENT(
+<div class="sec"><div class="eb">Step 3 of 6 &middot; AI_PARSE_DOCUMENT</div><div class="at">Full text, OCR or layout</div><video src="media/ai-parse.mp4" muted playsinline preload="metadata" controls></video><p class="cap">Full text, OCR for scans, or layout mode that keeps tables and headers as Markdown.</p><pre>SELECT AI_PARSE_DOCUMENT(
   TO_FILE('@stage', 'report.pdf'),
   {'mode': 'LAYOUT'}
 ):content::STRING;</pre></div>
-<div class="sec"><div class="eb">Step 4 of 6 &middot; AI_CLASSIFY</div><div class="at">Sort or triage by type</div><video src="media/ai-classify.mp4" poster="media/ai-classify.png" muted playsinline preload="metadata" controls></video><p class="cap">Images classify directly; PDF, DOCX and PPTX are parsed first, then classified.</p><pre>AI_CLASSIFY(text, ['invoice','contract','receipt'])
+<div class="sec"><div class="eb">Step 4 of 6 &middot; AI_CLASSIFY</div><div class="at">Sort or triage by type</div><video src="media/ai-classify.mp4" muted playsinline preload="metadata" controls></video><p class="cap">Images classify directly; PDF, DOCX and PPTX are parsed first, then classified.</p><pre>AI_CLASSIFY(text, ['invoice','contract','receipt'])
   :labels[0]::VARCHAR</pre></div>
-<div class="sec"><div class="eb">Step 5 of 6 &middot; AI_COMPLETE with vision</div><div class="at">Charts and drawings</div><video src="media/ai-vision.mp4" poster="media/ai-vision.png" muted playsinline preload="metadata" controls></video><p class="cap">Blueprints, schematics, charts and graphs need a vision model, so use AI_COMPLETE with a file, even when you name specific fields.</p><pre>SELECT AI_COMPLETE(
+<div class="sec"><div class="eb">Step 5 of 6 &middot; AI_COMPLETE with vision</div><div class="at">Charts and drawings</div><video src="media/ai-vision.mp4" muted playsinline preload="metadata" controls></video><p class="cap">Blueprints, schematics, charts and graphs need a vision model, so use AI_COMPLETE with a file, even when you name specific fields.</p><pre>SELECT AI_COMPLETE(
   'claude-sonnet-5-5',
   'Analyze this chart and extract all data points.',
   TO_FILE('@db.schema.stage', 'chart.png')
 );</pre></div>
-<div class="sec"><div class="eb">Step 6 of 6 &middot; Fine-tune</div><div class="at">Fine-tune arctic-extract</div><video src="media/fine-tune.mp4" poster="media/fine-tune.png" muted playsinline preload="metadata" controls></video><p class="cap">Train on your own labeled documents when general extraction is not accurate enough for your forms. Bars in the clip are illustrative.</p></div>
+<div class="sec"><div class="eb">Step 6 of 6 &middot; Fine-tune</div><div class="at">Fine-tune arctic-extract</div><video src="media/fine-tune.mp4" muted playsinline preload="metadata" controls></video><p class="cap">Train on your own labeled documents when general extraction is not accurate enough for your forms. Bars in the clip are illustrative.</p></div>
 </div>
 
 <div class="sec"><div class="eb">Routing cheat sheet</div><div class="at">Pick the function from the shape of the work</div>
