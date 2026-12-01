@@ -1,0 +1,69 @@
+{
+  "detected_date": "2026-11-20",
+  "from_version": "1.2.46",
+  "to_version": "1.2.56",
+  "cli_version": "1.2.56",
+  "channel": "stable",
+  "changes": [
+    {
+      "skill_name": "agent-studio",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "dcm",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "ingress-policy",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "intent-based-access-analysis",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "marketplace-listing-catalog-query",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "marketplace-search",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "openflow",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "organization-management",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "pipeline-builder",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "query-semantic-view",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "snowflake-apps",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "workload-performance-analysis",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    }
+  ]
+}

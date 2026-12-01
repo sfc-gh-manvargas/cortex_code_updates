@@ -1,0 +1,14 @@
+{
+  "date_of": "2026-10-14",
+  "from_version": "1.2.8",
+  "to_version": "1.2.18",
+  "cli_version": "1.2.18",
+  "channel": "beta",
+  "new_skills": [
+    {
+      "name": "interactive-benchmark",
+      "description": "Benchmark any SQL query on Snowflake Interactive Warehouses. Chains the snowflake-interactive skill first to create interactive tables and optimize queries, then deploys a benchmark API + Locust load test to Snowpark Container Services (SPCS). Use when: benchmarking queries, testing interactive warehouse performance under load, load testing, deploying benchmark infrastructure. Triggers: interactive warehouse benchmark, benchmark interactive warehouse, benchmark my query on interactive, interactive load test, locust interactive warehouse, interactive warehouse performance test, interactive warehouse stress test, how fast is my query on interactive under load, can my interactive query handle N users, interactive warehouse latency under concurrency, interactive warehouse throughput test."
+    }
+  ],
+  "count": 1
+}

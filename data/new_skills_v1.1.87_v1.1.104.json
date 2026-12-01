@@ -1,0 +1,34 @@
+{
+  "date_of": "2026-10-02",
+  "from_version": "1.1.87",
+  "to_version": "1.1.104",
+  "cli_version": "1.1.104",
+  "channel": "stable",
+  "new_skills": [
+    {
+      "name": "copy-load",
+      "description": "Use for standalone Snowflake COPY INTO table loads (bulk / batch / one-shot file ingestion) \u2014 not Snowpipe, not Snowpipe Streaming. Generates an optimized COPY command and matching FILE FORMAT for CSV, JSON/NDJSON, Parquet, Avro, ORC, and XML. Triggers: COPY INTO, copy into table, bulk load, batch load, one-shot load, one-time load, load files into a table, load from stage, load from internal stage, PUT then COPY, COPY FROM @stage, FILE FORMAT for COPY, MATCH_BY_COLUMN_NAME, VALIDATION_MODE, ON_ERROR, PATTERN load, load CSV/JSON/Parquet/Avro/ORC/XML, infer schema then COPY, load into existing table, warehouse COPY load. Do not use for CREATE PIPE, AUTO_INGEST, auto-ingest, continuous ingest, or Snowpipe."
+    },
+    {
+      "name": "data-scopes",
+      "description": "Create, modify, or remove a data scope on a Cortex Agent \u2014 the objects it can read from and write to with SQL (whole databases or schemas, or specific tables, views, stages, and other objects), beyond its semantic views. Guides the builder through choosing an attachment form, constructing a Restricted Session Scope, validating it, and attaching it to the agent spec. Use whenever a builder wants to bound an agent's data access, extend it to objects its tools don't reference, let it write results (for example to a shared stage), or change or remove an existing data scope."
+    },
+    {
+      "name": "dsc-auth",
+      "description": "Guides a user through DSC (Data Sovereignty and Compliance) self-authorization when a query is blocked from reading a sensitive column. Covers judging whether the blocked column is actually needed, preparing an audited GRANT_SELF_AUTHORIZATION statement for the user to approve, the 4-hour access window, and escalation to the DSC team. Never work around the policy. Use when a SQL error contains 'DSC enforced' or 'go/dsc-self-auth' \u2014 typically 'SQL compilation error: The following columns are restricted by a Projection Policy' carrying '**Policy Failure Messages**: - DSC enforced. See go/dsc-self-auth (<COLUMN>)'. Also use for: 'DSC self-auth', 'DSC self-authorization', 'DSC projection policy', 'Data Sovereignty and Compliance', 'SNOWFLAKE$DSC', 'GRANT_SELF_AUTHORIZATION', 'REVOKE_SELF_AUTHORIZATION', 'GET_CURRENT_USER_DSC_STATUS', 'DSC status', 'still blocked after DSC self-auth', '#dsc-discuss'. Do NOT use for projection policy or column-restriction errors that do not mention DSC."
+    },
+    {
+      "name": "manage-zerocopy-salesforce",
+      "description": "Manage the end-to-end lifecycle of the Salesforce Data Cloud <=> Snowflake Zero-Copy Connector. Use when: setting up a new Salesforce zerocopy connector, consuming Salesforce Data Cloud data as catalog-linked databases in Snowflake, analyzing DLO/DMO/CIO data from Salesforce, migrating from the v1 Salesforce connector (imported datashare) to the v2 zero-copy connector (CLD), or troubleshooting connector state errors and CLD issues. Note: publish-back (share Snowflake data to Salesforce) is not supported for the Salesforce partner type. Triggers: Salesforce zerocopy, Salesforce Data Cloud connector, Salesforce CLD, Salesforce DLO, Salesforce DMO, Salesforce CIO, zerocopy connector Salesforce, Salesforce catalog-linked database, Salesforce enrollment, Salesforce share, migrate Salesforce v1 to v2, swap datashare CLD, SYSTEM$ZEROCOPY_SWAP."
+    },
+    {
+      "name": "multi-account-search-and-query",
+      "description": "Answer business questions that span multiple Snowflake accounts in one organization. Routes to sub-skills based on intent detection. Use when: a question covers more than one account, comparing metrics/objects/usage across accounts, org-wide data discovery, or ANY question about the user's accounts themselves -- which exist, which are reachable, how many there are, or which ones a query would cover. An account-inventory question counts even when it looks answerable by a single SHOW ACCOUNTS: naming or counting accounts requires the organization to be established from the live session first, which is this skill's job. Triggers: multi-account search, multi-account query, search across accounts, query across accounts, org catalog, organization catalog, cross-account, across accounts, all my accounts, federated query, federate, federated search, org-wide, whole organization, compare accounts, which accounts do I have access to, which accounts can I query, which accounts can I query data from, what accounts do I have, list my accounts, how many accounts do I have, how many accounts are in my org, show my accounts, which of my accounts, accounts in my organization, account inventory, account list, account coverage, multi-account rollup, use my connections, federated discovery, scan my accounts directly, snowscope, cortex search, universal search, phase 1, phase-1, federated discovery, fan-out, phase 2, phase-2, centralized discovery, org account discovery, organization_usage, request access, grant access, approve access."
+    },
+    {
+      "name": "snowpipe",
+      "description": "**[REQUIRED]** Use for **ALL** Snowflake Snowpipe operations: creating, monitoring, troubleshooting, migrating external-table + INSERT loads, complete Snowflake+cloud Terraform IaC, and cloud-side notification IaC (Terraform / ARM / CloudFormation for Event Grid, Storage Queue, Pub/Sub, or S3 notifications). This is the required entry point for any Snowpipe related tasks. Triggers: snowpipe, file ingestion, auto-ingest, AUTO_INGEST, CREATE PIPE, pipe, set up snowpipe, automate snowpipe, ingest from s3, ingest from gcs, ingest from azure blob, load files from bucket, storage integration, notification integration, SQS queue, Event Grid, Pub/Sub, Terraform, ARM template, CloudFormation, IaC, complete IaC, GitOps, Event Grid storage queue, GCS Pub/Sub notification, continuously ingest files, continuously load files, load data from S3, load data from GCS, load data from Azure, S3 bucket ingestion, GCS bucket ingestion, Azure blob container ingestion, automate file loading, ingest parquet files, data lake ingestion, load data automatically, S3 stage, named stage ingestion, auto-ingest pipe, configure snowpipe, continuous file load, aws iam temporary delegation, temporary delegation, SYSTEM$INGEST_REQUEST_MOONWALK_DELEGATION, SYSTEM$INGEST_UPDATE_STORAGE_ROLE_POLICY, SYSTEM$INGEST_OPTIMIZE_BUCKET_NOTIFICATIONS, azure PIM, PIM grants, SYSTEM$INGEST_SETUP_AZURE_NOTIFICATION_CHANNEL, SYSTEM$INGEST_SETUP_AZURE_ROLE_ASSIGNMENTS, add bucket to storage role, optimize bucket notification, migrating an external table, should we move this external table to Snowpipe, querying an external table in place, replacing refresh + INSERT"
+    }
+  ],
+  "count": 6
+}

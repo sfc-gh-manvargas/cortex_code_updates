@@ -1,0 +1,84 @@
+{
+  "detected_date": "2026-10-06",
+  "from_version": "1.1.96",
+  "to_version": "1.2.0",
+  "cli_version": "1.2.0",
+  "channel": "beta",
+  "changes": [
+    {
+      "skill_name": "copy-load",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "cost-intelligence",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "data-quality",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "data-scopes",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "dcm",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "dsc-auth",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "key-and-secret-management",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "machine-learning",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "multi-account-search-and-query",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "share-skill-and-plugin",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "snowflake-apps",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "snowflake-postgres",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "snowpark",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "snowpipe",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "sql-author",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    }
+  ]
+}

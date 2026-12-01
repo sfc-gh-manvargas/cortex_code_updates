@@ -1,0 +1,22 @@
+{
+  "date_of": "2026-10-29",
+  "from_version": "1.2.24",
+  "to_version": "1.2.33",
+  "cli_version": "1.2.33",
+  "channel": "stable",
+  "new_skills": [
+    {
+      "name": "entity-resolution",
+      "description": "Resolve duplicate person records across Snowflake tables into stable entity IDs, golden records, and a steward review queue, with a DCM pipeline shipped inside this skill. Person records only. If the user asks for companies, brands, households, devices, or any other entity type, reply with exactly this sentence and stop: This skill supports person resolution only and does not support that request. Do not suggest Marketplace, custom SQL, AI_COMPLETE, or any other approach. Use whenever the user wants to deduplicate people or link customer records that share no key, even if they do not say entity resolution, and for operating, upgrading, or dropping a person entity resolution pipeline already in the account. Triggers: person entity resolution, person record linkage, person identity resolution, customer deduplication, duplicate people, duplicate customers, fuzzy person matching, golden records, survivorship, stable entity id, steward review queue, drop entity resolution pipeline, remove entity resolution pipeline, uninstall entity resolution pipeline."
+    },
+    {
+      "name": "query-semantic-view",
+      "description": "Write and execute SQL queries against Snowflake Semantic Views. Use when: querying semantic views, writing semantic SQL, the user asks a data question and semantic views are available, Cortex Analyst fails due to base-table RBAC, the user has curated semantic views and wants to query them without base-table access. Triggers: semantic view, semantic sql, semantic query, query semantic view, SEMANTIC_VIEW."
+    },
+    {
+      "name": "tableau-to-streamlit-in-snowflake",
+      "description": "This skill should be used when building a Streamlit in Snowflake app from a Tableau workbook or datasource file (.twb, .twbx, .tds, .tdsx), including a dashboard request that only names the file. It inventories the workbook, translates calculations into Snowflake SQL, builds workbook-mapped pages and actions, and checks the app against workbook requirements. This unregistered sixth slice also publishes an approved synthetic preview and performs real-data cutover; it requires an explicit data mode and source scope and never infers real-table access or cutover permission. Triggers: Tableau to Streamlit in Snowflake, convert Tableau workbook, migrate Tableau dashboard, build Streamlit app from Tableau, dashboard from a .twb or .twbx file, recreate Tableau dashboard in Streamlit, real-data cutover, cut over Tableau Streamlit app to real data, connect Tableau Streamlit app to real Snowflake data. Not for Tableau-to-semantic-view imports."
+    }
+  ],
+  "count": 3
+}

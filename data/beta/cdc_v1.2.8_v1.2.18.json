@@ -1,0 +1,34 @@
+{
+  "detected_date": "2026-10-14",
+  "from_version": "1.2.8",
+  "to_version": "1.2.18",
+  "cli_version": "1.2.18",
+  "channel": "beta",
+  "changes": [
+    {
+      "skill_name": "interactive-benchmark",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "manage-zerocopy-salesforce",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "sar-actions-desktop",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "snowflake-apps",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "spark-migration",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    }
+  ]
+}

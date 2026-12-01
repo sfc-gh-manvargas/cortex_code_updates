@@ -1,0 +1,14 @@
+{
+  "detected_date": "2026-10-08",
+  "from_version": "1.2.2",
+  "to_version": "1.2.8",
+  "cli_version": "1.2.8",
+  "channel": "beta",
+  "changes": [
+    {
+      "skill_name": "snowflake-publish-report",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    }
+  ]
+}

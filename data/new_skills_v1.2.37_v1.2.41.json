@@ -1,0 +1,14 @@
+{
+  "date_of": "2026-11-10",
+  "from_version": "1.2.37",
+  "to_version": "1.2.41",
+  "cli_version": "1.2.41",
+  "channel": "stable",
+  "new_skills": [
+    {
+      "name": "ingress-policy",
+      "description": "Snowflake ingress policies \u2014 request-admission control that evaluates connection context (network, authentication method, client/application, geolocation, PrivateLink ID, endpoint path) and admits or rejects the request. Use when a user asks what an ingress policy is, how it differs from network or authentication policies, how to create one (interactive questions), how to author, attach, inspect, or drop one, how user-level vs account-level precedence works, or how to write the conditions/actions YAML. Triggers: ingress policy, CREATE INGRESS POLICY, ALTER ACCOUNT SET INGRESS POLICY, ALTER USER SET INGRESS POLICY, SHOW INGRESS POLICIES ON ACCOUNT, SHOW INGRESS POLICIES ON USER, which ingress policy is attached to the account or a user, allow request, block request, when_any, ENDPOINT_PATH, $CLIENT, $CLIENT_IP, $AUTHENTICATION_METHOD, $GEOLOCATION, $PRIVATELINK_ID, error 390204, INGRESS_POLICY_DENIED, admission policy, context-aware access policy, CAAP, CREATE CONTEXT AWARE ACCESS POLICY (legacy names for the same object). Do NOT use for masking, row-access, projection, aggregation, or join policies (use data-governance); for network rules and network policies (use network-security); for authentication / MFA / client-type policies (use manage-authentication-policy); for restricted session scope (use restricted-session-scope); or for data-egress row caps (use dmp)."
+    }
+  ],
+  "count": 1
+}

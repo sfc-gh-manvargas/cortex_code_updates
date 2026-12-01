@@ -1,0 +1,174 @@
+{
+  "detected_date": "2026-11-16",
+  "from_version": "1.2.8",
+  "to_version": "1.2.47",
+  "cli_version": "1.2.47",
+  "channel": "beta",
+  "changes": [
+    {
+      "skill_name": "agent-studio",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "build-app",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "business-ontology",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "cortex-code-guide",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "cortex-sense",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "cost-intelligence",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "data-cleanrooms",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "data-quality",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "dbt-projects-on-snowflake",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "dcm",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "dynamic-tables-apply-recommendations",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "entity-resolution",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "get-marketplace-listing-details",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "html-authoring",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "ingress-policy",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "intent-driven-governance",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "interactive-benchmark",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "machine-learning",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "manage-zerocopy-salesforce",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "marketplace-search",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "metadata-connections",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "native-app-provider",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "provider-onboarding-v2",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "query-semantic-view",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "sar-actions-desktop",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "share-skill-and-plugin",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "snowflake-apps",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "snowflake-tasks",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "spark-migration",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "suggest-sv-materializations",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "tableau-to-streamlit-in-snowflake",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "warehouse",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "workload-performance-analysis",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    }
+  ]
+}

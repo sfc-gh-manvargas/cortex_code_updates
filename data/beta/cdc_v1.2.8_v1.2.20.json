@@ -1,0 +1,64 @@
+{
+  "detected_date": "2026-10-20",
+  "from_version": "1.2.8",
+  "to_version": "1.2.20",
+  "cli_version": "1.2.20",
+  "channel": "beta",
+  "changes": [
+    {
+      "skill_name": "business-ontology",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "data-cleanrooms",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "data-quality",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "interactive-benchmark",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "manage-zerocopy-salesforce",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "metadata-connections",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "sar-actions-desktop",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "snowflake-apps",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "spark-migration",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "suggest-sv-materializations",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "workload-performance-analysis",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    }
+  ]
+}

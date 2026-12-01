@@ -1,0 +1,22 @@
+{
+  "date_of": "2026-10-20",
+  "from_version": "1.2.8",
+  "to_version": "1.2.20",
+  "cli_version": "1.2.20",
+  "channel": "beta",
+  "new_skills": [
+    {
+      "name": "interactive-benchmark",
+      "description": "Benchmark any SQL query on Snowflake Interactive Warehouses. Chains the snowflake-interactive skill first to create interactive tables and optimize queries, then deploys a benchmark API + Locust load test to Snowpark Container Services (SPCS). Use when: benchmarking queries, testing interactive warehouse performance under load, load testing, deploying benchmark infrastructure. Triggers: interactive warehouse benchmark, benchmark interactive warehouse, benchmark my query on interactive, interactive load test, locust interactive warehouse, interactive warehouse performance test, interactive warehouse stress test, how fast is my query on interactive under load, can my interactive query handle N users, interactive warehouse latency under concurrency, interactive warehouse throughput test."
+    },
+    {
+      "name": "metadata-connections",
+      "description": "Snowflake Horizon Catalog metadata connections \u2014 connecting external BI tools and databases (Power BI, Tableau, Looker, Sigma, dbt, Databricks, Redshift, BigQuery, Postgres, MySQL, Oracle, MSSQL, Glue, and others) so their metadata and lineage flow into Horizon Catalog. Also answers to the names HorizonStar / Horizon Star (the connector engine, which appears in customer-visible SQL error text), Horizon Context, metadata connector, and external connector. Triggers: 'create a metadata connection', 'add a metadata connection', 'connect Power BI to Snowflake', 'connect Tableau/dbt/Databricks to Horizon', 'list my metadata connections', 'show metadata connectors', 'what connectors are supported', 'why don't I see Connections in Catalog', 'why is my connector not ingesting', 'connector failed', 'metadata ingestion not running', 'trigger ingestion', 'what privileges do I need for metadata connections', 'who can create a metadata connection', 'where do metadata connections live'. CRITICAL: there is no CREATE/ALTER/DROP METADATA CONNECTION DDL \u2014 never write it. The SQL object type is METADATA CONNECTOR and the lifecycle runs through SYSTEM$*_EXTERNAL_CONNECTOR system functions. Read reference/naming-and-surface.md before answering any question in this area \u2014 four different names refer to one feature and the wrong one produces invented SQL. This skill is read-only: it explains, inspects, and diagnoses connections, and routes creation to the Snowsight wizard rather than composing credential JSON. For traversing lineage once metadata has landed \u2014 'what feeds this Power BI dashboard' \u2014 use the lineage skill instead."
+    },
+    {
+      "name": "suggest-sv-materializations",
+      "description": "Suggest semantic view materializations based on actual query workload. Analyzes ACCOUNT_USAGE.QUERY_HISTORY for slow SV queries, fetches SV definitions via DESC SEMANTIC VIEW plus ACCOUNT_USAGE SEMANTIC_* views, validates materialization eligibility (additive vs non-additive metrics, masking policies), proposes 1-3 materialization candidates per top-impact SV with DDL stubs, and for each candidate proposes an example IMMUTABLE WHERE predicate (refresh-cost optimization that skips frozen source rows) for the user to confirm. Use when: suggest materializations, find materialization candidates, speed up SV queries, which SVs would benefit from materialization, materialization recommendations, analyze SV workload for materialization, propose materializations, ADD MATERIALIZATION, MAX_STALENESS, IMMUTABLE WHERE."
+    }
+  ],
+  "count": 3
+}

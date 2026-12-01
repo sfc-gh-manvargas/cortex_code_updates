@@ -1,0 +1,34 @@
+{
+  "detected_date": "2026-11-02",
+  "from_version": "1.2.33",
+  "to_version": "1.2.35",
+  "cli_version": "1.2.35",
+  "channel": "stable",
+  "changes": [
+    {
+      "skill_name": "cortex-sense",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "cost-intelligence",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "dcm",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "get-marketplace-listing-details",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "marketplace-search",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    }
+  ]
+}
