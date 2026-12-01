@@ -1,0 +1,24 @@
+{
+  "detected_date": "2026-07-10",
+  "from_version": "1.1.31",
+  "to_version": "1.1.34",
+  "cli_version": "1.1.34",
+  "channel": "beta",
+  "changes": [
+    {
+      "skill_name": "ai-functions-pipeline-builder",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "document-intelligence",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "snowflake-apps",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    }
+  ]
+}

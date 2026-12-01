@@ -1,0 +1,14 @@
+{
+  "date_of": "2026-07-02",
+  "from_version": "1.1.24",
+  "to_version": "1.1.27",
+  "cli_version": "1.1.27",
+  "channel": "stable",
+  "new_skills": [
+    {
+      "name": "share-skill-and-plugin",
+      "description": "Share or unshare a local skill or plugin to users within the same account by executing the Cortex Extension share SQL directly. Use when the user says \"share skill\", \"publish skill\", \"share my skill\", \"share plugin\", \"publish plugin\", \"share my plugin\", \"share with users\", \"share publicly\", \"upload to cortex extension\", \"publish my skill\", \"publish my plugin\", \"make available\", \"add to skill catalog\", \"add to catalog\", \"add skill to catalog\", \"add plugin to catalog\", \"add my skill to the catalog\", \"publish to skill catalog\", \"publish to the catalog\", \"submit to skill catalog\", \"put in the skill catalog\", \"unshare skill\", \"unshare plugin\", \"stop sharing\", \"remove shared\", \"revoke access\", \"remove from catalog\", \"delete from catalog\" or \"delete shared\".  This is for publishing a local skill or plugin TO the catalog; to install or pull  an existing skill FROM the catalog, use find-skill instead. Does not handle  consumer/install flows. Does not handle sharing across accounts."
+    }
+  ],
+  "count": 1
+}

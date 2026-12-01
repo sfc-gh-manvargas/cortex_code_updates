@@ -1,0 +1,44 @@
+{
+  "detected_date": "2026-08-31",
+  "from_version": "1.1.76",
+  "to_version": "1.1.78",
+  "cli_version": "1.1.78",
+  "channel": "beta",
+  "changes": [
+    {
+      "skill_name": "automation",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "cortex-sense",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "cost-intelligence",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "data-quality",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "interactive",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "native-app-provider",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "share-skill-and-plugin",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    }
+  ]
+}

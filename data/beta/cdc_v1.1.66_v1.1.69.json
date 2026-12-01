@@ -1,0 +1,49 @@
+{
+  "detected_date": "2026-08-19",
+  "from_version": "1.1.66",
+  "to_version": "1.1.69",
+  "cli_version": "1.1.69",
+  "channel": "beta",
+  "changes": [
+    {
+      "skill_name": "agent-studio",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "cortex-sense",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "data-governance",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "data-quality",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "dynamic-tables-apply-recommendations",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "sar-actions-desktop",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "snowflake-apps",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "workspaces",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    }
+  ]
+}

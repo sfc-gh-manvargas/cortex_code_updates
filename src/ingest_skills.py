@@ -14,6 +14,10 @@ CORTEX_DIR = Path("~/.local/share/cortex").expanduser()
 SNAPSHOT_PATTERN = re.compile(r"^skills_v([\d.]+)\.json$")
 
 
+def _version_key(v: str) -> tuple[int, ...]:
+    return tuple(int(x) for x in re.findall(r"\d+", v))
+
+
 def get_cli_version() -> str:
     result = subprocess.run(["cortex", "--version"], capture_output=True, text=True)
     version_line = result.stdout.strip()
@@ -104,7 +108,7 @@ def get_previous_snapshot(data_dir: Path, current_version: str) -> tuple[str | N
     if not snapshots:
         return None, None
 
-    snapshots.sort(key=lambda x: x[0], reverse=True)
+    snapshots.sort(key=lambda x: _version_key(x[0]), reverse=True)
     prev_version, prev_path = snapshots[0]
     with open(prev_path) as f:
         return prev_version, json.load(f)["skills"]

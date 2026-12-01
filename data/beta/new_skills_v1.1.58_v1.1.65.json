@@ -1,0 +1,14 @@
+{
+  "date_of": "2026-08-10",
+  "from_version": "1.1.58",
+  "to_version": "1.1.65",
+  "cli_version": "1.1.65",
+  "channel": "beta",
+  "new_skills": [
+    {
+      "name": "automation",
+      "description": "Schedule recurring Cortex Code runs as Snowflake AGENT TASKs via the `cortex automation` CLI (aka `/automation`): daily/hourly/weekly tasks, recurring reports, unattended cron jobs, and checking automation fire history. NOT the LangGraph Cortex Automations product (see cortex-automations)."
+    }
+  ],
+  "count": 1
+}

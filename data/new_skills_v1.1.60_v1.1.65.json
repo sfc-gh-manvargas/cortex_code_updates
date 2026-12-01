@@ -1,0 +1,22 @@
+{
+  "date_of": "2026-08-10",
+  "from_version": "1.1.60",
+  "to_version": "1.1.65",
+  "cli_version": "1.1.65",
+  "channel": "stable",
+  "new_skills": [
+    {
+      "name": "automation",
+      "description": "Schedule recurring Cortex Code runs as Snowflake AGENT TASKs via the `cortex automation` CLI (aka `/automation`): daily/hourly/weekly tasks, recurring reports, unattended cron jobs, and checking automation fire history. NOT the LangGraph Cortex Automations product (see cortex-automations)."
+    },
+    {
+      "name": "business-ontology",
+      "description": "Create and manage Business Ontology nodes, domains, relationships, and Snowflake object associations \u2014 individually or via bulk import with AI extraction. Also owns source registration: track stage files and prefixes as ontology sources, run imports from them, and expose those sources to Cortex Sense for enrichment."
+    },
+    {
+      "name": "cortex-sense",
+      "description": "Set up, test, query, and refine Cortex Sense contexts. CoCo runs a background scan of the account the moment the use case is named, proposes a scoped domain context, accepts edits in plain English, and persists a manifest the offline build consumes. Use when: starting a new use case for Cortex Sense, validating a built context with real questions, querying across multiple contexts, listing all available Cortex Sense domains, or correcting a wrong / missing / stale answer. Triggers: set up cortex sense, build cortex sense for <use case>, test the <use case> context, query about <X>, search contexts for <X>, search across contexts for <X>, what does cortex sense know about <X>, which of my contexts know about <X>, refine cortex sense, the agent picked the wrong table, DAU is wrong, exclude staging, add another schema, @cortex-sense resume <use case>, @cortex-sense query <use case> about <X>, list cortex sense, show all domains, what cortex sense do I have, list all contexts, what domains exist."
+    }
+  ],
+  "count": 3
+}

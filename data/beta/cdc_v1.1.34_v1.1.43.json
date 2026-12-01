@@ -1,0 +1,34 @@
+{
+  "detected_date": "2026-07-14",
+  "from_version": "1.1.34",
+  "to_version": "1.1.43",
+  "cli_version": "1.1.43",
+  "channel": "beta",
+  "changes": [
+    {
+      "skill_name": "certified-data-product-discovery",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "certify-object",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "iceberg",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "recommend-object",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "snowflake-apps",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    }
+  ]
+}

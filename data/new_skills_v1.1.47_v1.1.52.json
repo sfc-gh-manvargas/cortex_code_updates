@@ -1,0 +1,18 @@
+{
+  "date_of": "2026-07-24",
+  "from_version": "1.1.47",
+  "to_version": "1.1.52",
+  "cli_version": "1.1.52",
+  "channel": "stable",
+  "new_skills": [
+    {
+      "name": "guardrails-guide",
+      "description": "Guides through CoCo /guardrails and Restricted Session Scope (RSS). Use for ANY request involving: creating a scope, creating an RSS scope, blocking roles for the agent, making the session read-only via RSS, applying a session restriction, storing a scope to the session, 'block securityadmin', 'sql read-only scope', 'restrict what the agent can do', 'limit agent SQL', 'create USER$<USERNAME>.RSS', 'apply scope', 'activate scope', 'how do I use guardrails', 'set up RSS', 'create RSS object', 'named scopes', 'restrict roles for the agent', 'guardrails not working', 'RSS help', 'session scope', 'RESTRICTED_SESSION_SCOPE'. ALSO use for ANY SQL error whose message contains 'Restricted session scope' \u2014 e.g. 'Insufficient privileges to operate on schema. Restricted session scope:'. When this error appears, do NOT suggest role switches or GRANT statements; instead read the active scope via SYS_CONTEXT and guide the user to activate a scope with the required privilege via /guardrails. When a user says \"create a scope that blocks X\" or \"apply read-only to session\" or \"store scope to session\" \u2014 always use this skill before doing anything else. Do NOT search external docs for RSS syntax \u2014 all syntax is embedded in this skill. Do NOT run `cortex search docs` for RSS or DDL questions; always use the DDL reference section in this skill instead."
+    },
+    {
+      "name": "workspaces",
+      "description": "MANDATORY for Snowflake workspace operations. Workspace lifecycle (CREATE/ALTER/DROP/RENAME), file MOVEMENT (upload, download, list, remove, copy) via the `cortex ws` CLI subcommand, RBAC (GRANT READ/WRITE), shared-workspace publishing (`ALTER WORKSPACE ... COMMIT` to make uploads visible to other users), dropped-user recovery (DROPPED_USER$), replication setup, account-wide audit. Use when the user uploads, downloads, lists, removes, or copies files in a Snowflake workspace; creates/alters/drops a workspace; shares or revokes access; recovers content from a dropped user; sets up workspace replication; or asks anything referencing snow://workspace URIs, USER$ schemas, LOCAL schema workspaces, DEFAULT$/My Workspace, secondary replicas, or workspace administration. Triggers: workspace, workspaces, snow://workspace, USER$, DEFAULT$, personal workspace, shared workspace, LOCAL workspace, ALTER WORKSPACE, GRANT WORKSPACE, list workspace, files in workspace, what's in my workspace, secondary replica, read-only replica, dropped user."
+    }
+  ],
+  "count": 2
+}

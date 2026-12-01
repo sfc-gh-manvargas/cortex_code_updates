@@ -1,0 +1,14 @@
+{
+  "date_of": "2026-08-19",
+  "from_version": "1.1.66",
+  "to_version": "1.1.69",
+  "cli_version": "1.1.69",
+  "channel": "beta",
+  "new_skills": [
+    {
+      "name": "dynamic-tables-apply-recommendations",
+      "description": "Apply Snowflake-emitted recommendations to a specific dynamic table. Triggers: apply DT recommendations, apply recommendations to dynamic table, look at recommendations for, RECOMMENDATIONS column, AUTO_RESOLVED_TO_FULL_REFRESH, QUALIFY_RANK_NOT_TOP_LEVEL, TOP_LEVEL_AGGREGATE_NOT_TOP_LEVEL, QUALIFY_RANK_KEYS_NOT_PERSISTED, TOP_LEVEL_AGGREGATE_EXPRESSIONS_NOT_PERSISTED, EXPENSIVE_ORDER_DEPENDENT_WINDOW_FUNCTION, NON_MONOTONIC_GROUPING_KEY, HIGH_BASE_TABLE_CHANGES, CHANGED_BASE_TABLES_UNDER_JOIN, WAREHOUSE_TOO_SMALL, ICEBERG_BASE_TABLE_V2_TO_V3."
+    }
+  ],
+  "count": 1
+}

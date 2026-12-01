@@ -1,0 +1,34 @@
+{
+  "date_of": "2026-08-06",
+  "from_version": "1.1.53",
+  "to_version": "1.1.58",
+  "cli_version": "1.1.58",
+  "channel": "stable",
+  "new_skills": [
+    {
+      "name": "agent-studio",
+      "description": "Semantic View, Semantic Model, Cortex Analyst, and Cortex Agent skill. Use for ALL requests that mention these \u2014 including create, build, edit, deploy, validate, audit, optimize, evaluate, suggest VQRs/relationships, or manage verified queries. Keywords: semantic view, semantic model, Cortex Analyst, Cortex Agent, analyst YAML, semantic YAML, analyst model, VQR, verified query, verified query representation, agentic optimization, sql_correctness, SQL generation accuracy, audit semantic view, suggest relationships, suggest metrics, suggest filters, agent alias, agent version, importing Tableau workbooks (.twb/.twbx/.tds/.tdsx), importing Power BI files (.pbit/.pbix), importing OSI (Open Semantic Interchange) YAML models. DO NOT attempt these operations manually \u2014 this is the entry point."
+    },
+    {
+      "name": "business-ontology",
+      "description": "Create and manage Business Ontology nodes, domains, relationships, and Snowflake object associations \u2014 individually or via bulk import with AI extraction. Also owns source registration: track stage files and prefixes as ontology sources, run imports from them, and expose those sources to Cortex Sense for enrichment."
+    },
+    {
+      "name": "cortex-sense",
+      "description": "Set up, test, query, and refine Cortex Sense contexts. CoCo runs a background scan of the account the moment the use case is named, proposes a scoped domain context, accepts edits in plain English, and persists a manifest the offline build consumes. Use when: starting a new use case for Cortex Sense, validating a built context with real questions, querying across multiple contexts, listing all available Cortex Sense domains, or correcting a wrong / missing / stale answer. Triggers: set up cortex sense, build cortex sense for <use case>, test the <use case> context, query about <X>, search contexts for <X>, search across contexts for <X>, what does cortex sense know about <X>, which of my contexts know about <X>, refine cortex sense, the agent picked the wrong table, DAU is wrong, exclude staging, add another schema, @cortex-sense resume <use case>, @cortex-sense query <use case> about <X>, list cortex sense, show all domains, what cortex sense do I have, list all contexts, what domains exist."
+    },
+    {
+      "name": "html-authoring",
+      "description": "**[REQUIRED]** for ALL creation, updating, or editing of `.html` files, regardless of complexity. Snowflake renders report HTML in a strict, sandboxed environment: no inline event handlers, no `eval`, no runtime network calls, no remote images or CDN scripts \u2014 only a fixed set of vendored libraries served from `/libs/`. Author every report to these rules so it renders correctly and is safe to share. Must use whenever generating, creating, updating, or modifying an `.html` file (e.g. 'update the HTML report at \u2026')."
+    },
+    {
+      "name": "sar-actions-desktop",
+      "description": "Desktop/CLI environment for building Snowflake Apps in CoCo Desktop on a local machine with a full shell, the `snow` CLI, and `npm`. Load this alongside the `snowflake-apps` skill for ANY Snowflake App request on the desktop: create, scaffold, build, develop, run locally, deploy, publish, operate, monitor, or troubleshoot. A Snowflake App is a web application (typically Next.js) deployed to SPCS via `snow app` \u2014 NOT a Streamlit app or Native App. Triggers: build me an app, new app, scaffold, web app, dashboard, data app, deploy my app, push to snowflake, ship it, deploy failed, run locally, develop, app logs, app status, app.yml, snowflake-app."
+    },
+    {
+      "name": "snowflake-publish-report",
+      "description": "Publish a local HTML report file as a shareable Snowflake Intelligence (Cowork) report artifact from Cortex Code. Copies the HTML into the user's workspace (an editable copy) and creates the report artifact linked back to it, so the \"edit\" button opens the workspace copy. Use after authoring an HTML report, or whenever the user asks to publish or share one. Triggers: publish report, publish the html, publish this report, share report, publish to snowflake intelligence, publish to cowork, share to cowork, publish as a snowflake intelligence / cowork report."
+    }
+  ],
+  "count": 6
+}

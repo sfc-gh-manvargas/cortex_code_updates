@@ -1,0 +1,54 @@
+{
+  "detected_date": "2026-08-06",
+  "from_version": "1.1.56",
+  "to_version": "1.1.58",
+  "cli_version": "1.1.58",
+  "channel": "beta",
+  "changes": [
+    {
+      "skill_name": "agent-studio",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "business-ontology",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "cortex-sense",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "data-governance",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "guardrails-guide",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "html-authoring",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "marketplace-search",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "cortex-agent",
+      "action": "DELETED",
+      "detail": null
+    },
+    {
+      "skill_name": "semantic-view",
+      "action": "DELETED",
+      "detail": null
+    }
+  ]
+}

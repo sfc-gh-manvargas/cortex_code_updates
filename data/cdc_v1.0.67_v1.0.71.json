@@ -2,7 +2,7 @@
   "detected_date": "2026-04-24",
   "from_version": "1.0.67",
   "to_version": "1.0.71",
-  "cli_version": "1.0.71",
+  "cli_version": "1.0.71+223730.0a70626309ae",
   "channel": "stable",
   "changes": [
     {

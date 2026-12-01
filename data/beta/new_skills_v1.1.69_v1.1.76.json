@@ -1,0 +1,18 @@
+{
+  "date_of": "2026-08-27",
+  "from_version": "1.1.69",
+  "to_version": "1.1.76",
+  "cli_version": "1.1.76",
+  "channel": "beta",
+  "new_skills": [
+    {
+      "name": "intent-driven-governance",
+      "description": "**[REQUIRED]** for explicit Intent-driven Governance requests in Snowflake. Use when users say intent driven governance, intent-driven governance, governance intent workspace, IDG, or ask to restore, revert, or rollback governance to a committed version such as v003. Helps users observe current governance controls, capture desired protections, derive a governed change plan, generate exact SQL, require approval before execution, persist workflow artifacts in GOVERNANCE_INTENT_WORKSPACE, review drift, and prepare safe handoffs when privileges are limited. Do not use for ordinary governance, classification, policy, access, lineage, or data-quality questions unless the user explicitly enters this workflow."
+    },
+    {
+      "name": "listing-observability",
+      "description": "Observability for Snowflake listings: replication/refresh status and history, cross-cloud auto-fulfillment health, consumption analytics (who consumes what, object/column-level access), listing audit/lifecycle (live vs dropped, state, targets, resharing, refresh schedule, finding listings from a shared object), cost attribution (replication/storage cost, auto-fulfillment cost by provider), and consumer-side data staleness (when a consumed listing last refreshed and how fresh a shared table/view is). Triggers: listing refresh, listing replication, replication/refresh status, refresh history, listing sync, listing not syncing, is my listing replicating, auto-fulfillment, cross-cloud, listing health, listing observability, LISTING_REFRESH_HISTORY, listing consumption, who is consuming/using my listing, listing usage/adoption, consumer usage, which tables are consumers querying, LISTING_ACCESS_HISTORY, listing audit, listing status/state/lifecycle, is my listing live or dropped, when was it published/retired, target accounts, is resharing enabled, draft/published/unpublished, refresh schedule, what listings use this table, object to listing, listing inventory, listing cost, cost of a listing, replication cost, storage cost, LAF storage cost, resharing refresh cost, reshare compute cost, auto-fulfillment cost, cost by provider, org-wide listing costs, listing data staleness, how fresh is this listing's data, when was this shared table last updated, is this imported/shared data stale, consumer-side freshness, when was the listing I consume last refreshed, is my mounted data up to date with the provider, AVAILABLE_LISTING_REFRESH_HISTORY, change tracking / CDC on a shared object, row timestamps. Use data-sharing INSTEAD to create/modify/debug grants on a share or listing, or for share visibility/consumer-access questions unrelated to replication or consumption."
+    }
+  ],
+  "count": 2
+}

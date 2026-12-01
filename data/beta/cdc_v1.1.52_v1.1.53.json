@@ -1,0 +1,24 @@
+{
+  "detected_date": "2026-07-27",
+  "from_version": "1.1.52",
+  "to_version": "1.1.53",
+  "cli_version": "1.1.53",
+  "channel": "beta",
+  "changes": [
+    {
+      "skill_name": "declarative-sharing",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "iceberg",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "sharing",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    }
+  ]
+}

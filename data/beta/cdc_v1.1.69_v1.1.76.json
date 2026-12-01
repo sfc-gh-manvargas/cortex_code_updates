@@ -1,0 +1,59 @@
+{
+  "detected_date": "2026-08-27",
+  "from_version": "1.1.69",
+  "to_version": "1.1.76",
+  "cli_version": "1.1.76",
+  "channel": "beta",
+  "changes": [
+    {
+      "skill_name": "automation",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "business-ontology",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "cortex-sense",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "cost-intelligence",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "intent-driven-governance",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "lineage",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "listing-observability",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "native-app-provider",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "provider-onboarding-v2",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "spark-migration",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    }
+  ]
+}
