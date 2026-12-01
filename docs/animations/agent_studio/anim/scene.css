@@ -1,0 +1,20 @@
+html, body { margin: 0; background: var(--sf-mist); }
+#stage { position: relative; width: 1280px; height: 720px; overflow: hidden; font-family: var(--body); color: #0b1f33;
+  background: linear-gradient(160deg, #ffffff 0%, var(--sf-mist) 100%); }
+#content { position: absolute; inset: 0; }
+.abs { position: absolute; will-change: transform, opacity; }
+.display { font-family: var(--display); font-weight: 900; text-transform: uppercase; line-height: .9; }
+.eyebrow { font-size: 18px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sf-blue); }
+.title { font-size: 50px; color: #0b1f33; }
+.title b { color: var(--sf-blue); }
+.panel { background: #fff; border: 1px solid rgba(17,86,127,.14); border-radius: 18px; box-shadow: 0 18px 44px rgba(17,86,127,.14); }
+.pill { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 999px; font-size: 20px; font-weight: 600; white-space: nowrap; background: rgba(41,181,232,.12); color: var(--sf-ink); }
+.pill.solid { background: var(--sf-blue); color: #fff; }
+.label { font-size: 18px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #5b6b7c; }
+.mono { font-family: ui-monospace, Menlo, monospace; }
+.note { font-size: 18px; color: #5b6b7c; }
+.track { height: 16px; border-radius: 8px; background: rgba(41,181,232,.14); overflow: hidden; }
+.fill { height: 100%; border-radius: 8px; background: var(--sf-blue); width: 0; }
+.fill.ink { background: var(--sf-ink); }
+.coco { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; color: var(--sf-ink); }
+.coco svg { width: 26px; height: 26px; }

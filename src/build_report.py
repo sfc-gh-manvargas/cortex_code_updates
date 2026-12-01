@@ -38,6 +38,27 @@ STYLES = {
 }
 
 
+HISTORY_DIR_NAME = "history"
+
+ANIMATED_SKILLS = {
+    "agent-studio": ("Agent Studio", "animations/agent_studio/outputs/index.html"),
+    "cortex-ai-function-studio": ("Cortex AI Function Studio", "animations/cortex-ai-function-studio/outputs/index.html"),
+    "document-intelligence": ("Document Intelligence", "animations/doc_intelligence/index.html"),
+}
+
+
+def _site_nav(active: str, prefix: str) -> str:
+    def tab(label: str, href: str, key: str) -> str:
+        style = "background:#71D3DC;color:#11567F;" if key == active else "background:transparent;color:#71D3DC;"
+        return (f'<a href="{prefix}{href}" style="padding:4px 10px;font-family:Arial,sans-serif;font-size:11px;'
+                f'font-weight:bold;text-decoration:none;{style}">{label}</a>')
+    return ('<div style="display:inline-flex;border-radius:4px;overflow:hidden;border:1px solid #71D3DC;">'
+            + tab("Current", "index.html", "current")
+            + tab("History", f"{HISTORY_DIR_NAME}/index.html", "history")
+            + tab("Animations", "animations/index.html", "animations")
+            + '</div>')
+
+
 SNAPSHOT_PATTERN = re.compile(r"^skills_v([\d.]+)\.json$")
 PLUGIN_SNAPSHOT_PATTERN = re.compile(r"^plugins_v([\d.]+)\.json$")
 
@@ -541,11 +562,13 @@ def render_email_html(data: dict, history: list[dict] | None = None, is_beta: bo
 <table width="640" cellpadding="0" cellspacing="0" style="background:{STYLES['card']};border:1px solid {STYLES['border']};border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
 
 <tr><td style="padding:24px 24px 14px;border-bottom:3px solid {STYLES['accent']};background:{STYLES['header_bg']};border-radius:6px 6px 0 0;">
-  <div style="display:flex;justify-content:space-between;align-items:center;">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
     <h1 style="margin:0;font-family:Arial,sans-serif;color:#FFFFFF;font-size:22px;letter-spacing:1px;display:flex;align-items:center;gap:10px;">
       {COCO_ICON} CoCo Skills Pulse
     </h1>
-    <div style="display:inline-flex;align-items:center;gap:8px;">
+    {_site_nav("history", "../")}
+  </div>
+  <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:10px;">
       <div style="display:inline-flex;border-radius:4px;overflow:hidden;border:1px solid #71D3DC;">
         <a href="{'index.html' if not is_plugins else 'plugins.html'}" style="padding:4px 10px;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;text-decoration:none;{'background:#71D3DC;color:#11567F;' if not is_beta else 'background:transparent;color:#71D3DC;'}">Stable</a>
         <a href="{'beta.html' if not is_plugins else 'plugins-beta.html'}" style="padding:4px 10px;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;text-decoration:none;{'background:#71D3DC;color:#11567F;' if is_beta else 'background:transparent;color:#71D3DC;'}">Beta</a>
@@ -554,7 +577,6 @@ def render_email_html(data: dict, history: list[dict] | None = None, is_beta: bo
         <a href="{'index.html' if not is_beta else 'beta.html'}" style="padding:4px 10px;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;text-decoration:none;{'background:#71D3DC;color:#11567F;' if not is_plugins else 'background:transparent;color:#71D3DC;'}">Skills</a>
         <a href="{'plugins.html' if not is_beta else 'plugins-beta.html'}" style="padding:4px 10px;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;text-decoration:none;{'background:#71D3DC;color:#11567F;' if is_plugins else 'background:transparent;color:#71D3DC;'}">Plugins</a>
       </div>
-    </div>
   </div>
   <p style="margin:6px 0 0;font-family:Arial,sans-serif;color:#FFFFFFCC;font-size:12px;">
     Tracking skills shipped in the public <a href="https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-cli" style="color:#71D3DC;">Cortex Code CLI</a> installed via <code style="background:#ffffff22;padding:1px 4px;border-radius:3px;font-size:11px;">curl -LsS https://ai.snowflake.com/static/cc-scripts/install.sh</code>
@@ -622,12 +644,134 @@ def load_plugin_data(data_dir: Path) -> dict:
     return result
 
 
+def _page_shell(title: str, subtitle: str, active: str, body: str, extra_css: str = "") -> str:
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<style>
+body{{margin:0;background:{STYLES['bg']};font-family:Arial,sans-serif;color:{STYLES['text']};}}
+.wrap{{max-width:980px;margin:24px auto;background:{STYLES['card']};border:1px solid {STYLES['border']};border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.06);overflow:hidden;}}
+.hdr{{padding:24px;background:{STYLES['header_bg']};border-bottom:3px solid {STYLES['accent']};}}
+.hdr-row{{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}}
+.hdr h1{{margin:0;color:#fff;font-size:22px;letter-spacing:1px;display:flex;align-items:center;gap:10px;}}
+.hdr p{{margin:6px 0 0;color:#FFFFFFCC;font-size:12px;}}
+.body{{padding:20px 24px 24px;}}
+.foot{{padding:12px 24px;border-top:1px solid {STYLES['border']};font-size:11px;color:{STYLES['muted']};}}
+{extra_css}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hdr">
+  <div class="hdr-row"><h1>{COCO_ICON} CoCo Skills Pulse</h1>{_site_nav(active, "")}</div>
+  <p>{subtitle}</p>
+</div>
+<div class="body">{body}</div>
+<div class="foot">Generated {datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}</div>
+</div>
+</body>
+</html>"""
+
+
+def _esc(t: str) -> str:
+    return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def render_current_page(data_dir: Path) -> str:
+    snapshots = sorted((f for f in data_dir.glob("skills_v*.json") if SNAPSHOT_PATTERN.match(f.name)), key=_snapshot_sort_key, reverse=True)
+    if not snapshots:
+        print("ERROR: no skills_v*.json snapshot found.")
+        sys.exit(1)
+    with open(snapshots[0]) as f:
+        snap = json.load(f)
+    skills = sorted(snap.get("skills", []), key=lambda s: s["name"])
+    version = snap.get("cli_version", "")
+
+    cards = ""
+    for s in skills:
+        name = s["name"]
+        desc = _esc(s.get("description", "") or "")
+        subs = s.get("subskills", []) or []
+        sub_html = ""
+        if subs:
+            chips = "".join(f'<code class="chip">{_esc(ss.get("name", ""))}</code>' for ss in subs)
+            sub_html = f'<div class="chips">{chips}</div>'
+        tip = f'<div class="tip"><div class="tn">{_esc(name)}</div><div class="desc">{desc}</div>{sub_html}</div>'
+        if name in ANIMATED_SKILLS:
+            href = ANIMATED_SKILLS[name][1]
+            inner = f'<a class="on" href="{href}" target="_blank" rel="noopener">{_esc(name)}</a>'
+            cls = "card on-card"
+        else:
+            inner = f'<span class="off">{_esc(name)}</span>'
+            cls = "card off-card"
+        cards += f'<div class="{cls}">{inner}{tip}</div>'
+
+    css = f"""
+.sum{{font-size:13px;margin:0 0 16px;}}
+.sum b{{color:{STYLES['accent']};}}
+.search{{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid {STYLES['border']};border-radius:4px;font-size:13px;margin-bottom:14px;}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;}}
+.card{{position:relative;border:1px solid #E4E4E4;border-radius:4px;padding:8px 10px;font-size:13px;white-space:nowrap;overflow:visible;}}
+.card:hover{{z-index:5;border-color:{STYLES['accent']};}}
+.tip{{display:none;position:absolute;left:0;top:100%;margin-top:4px;width:340px;max-width:80vw;white-space:normal;background:#fff;border:1px solid {STYLES['border']};border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.18);padding:10px 12px;color:{STYLES['text']};}}
+.card:hover .tip{{display:block;}}
+.tn{{font-weight:bold;font-size:12px;color:{STYLES['heading']};margin-bottom:4px;}}
+.desc{{font-size:11px;line-height:1.45;}}
+.on-card{{border-color:{STYLES['accent']};background:#F0FAFE;}}
+a.on{{font-weight:bold;color:{STYLES['heading']};text-decoration:none;}}
+a.on:hover{{text-decoration:underline;}}
+.off{{color:#A0A0A0;font-weight:normal;cursor:default;}}
+.off-card{{background:#FAFAFA;}}
+.chips{{margin-top:6px;}}
+.chip{{display:inline-block;background:#F0F0F0;border-radius:2px;padding:1px 4px;font-size:10px;margin:2px 3px 0 0;color:{STYLES['muted']};}}
+"""
+    script = """<script>
+document.getElementById('q').addEventListener('input',function(e){
+  var v=e.target.value.toLowerCase();
+  document.querySelectorAll('.card').forEach(function(c){c.style.display=c.textContent.toLowerCase().indexOf(v)>-1?'':'none';});
+});
+</script>"""
+    body = (f'<p class="sum">Bundled skills in Cortex Code CLI <b>v{version}</b> &mdash; {len(skills)} skills '
+            f'(captured {snap.get("ingestion_date", "")}). Skills with an animated walkthrough are in bold and link to it; '
+            f'the rest are dimmed.</p>'
+            f'<input id="q" class="search" placeholder="Filter skills...">'
+            f'<div class="grid">{cards}</div>{script}')
+    return _page_shell("CoCo Skills Pulse - Current", f"Current skills as of CLI v{version}", "current", body, css)
+
+
+def render_animations_page() -> str:
+    cards = ""
+    for key, (label, href) in ANIMATED_SKILLS.items():
+        cards += (f'<a class="acard" href="{href.replace("animations/", "", 1)}" target="_blank" rel="noopener">'
+                  f'<div class="at">{label}</div><code>{key}</code><div class="go">Open walkthrough &rarr;</div></a>')
+    css = f"""
+.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;}}
+.acard{{display:block;border:1px solid {STYLES['accent']};background:#F0FAFE;border-radius:6px;padding:16px;text-decoration:none;color:{STYLES['text']};}}
+.acard:hover{{box-shadow:0 2px 8px rgba(0,0,0,.12);}}
+.at{{font-weight:bold;font-size:15px;color:{STYLES['heading']};margin-bottom:4px;}}
+.acard code{{font-size:11px;color:{STYLES['muted']};}}
+.go{{margin-top:10px;font-size:12px;color:{STYLES['accent']};font-weight:bold;}}
+"""
+    body = '<p style="font-size:13px;margin:0 0 16px;">Videos and animations for skills that have a walkthrough.</p>' + f'<div class="grid">{cards}</div>'
+    return _page_shell("CoCo Skills Pulse - Animations", "Videos and animations", "animations", body, css)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Build CoCo Skills Pulse report")
+    parser.add_argument("--current", action="store_true", help="Build Current page (docs/index.html) from latest skills snapshot, plus docs/animations/index.html")
     parser.add_argument("--beta", action="store_true", help="Build report from beta channel data (reads data/beta/, writes docs/beta.html)")
     parser.add_argument("--plugins", action="store_true", help="Build report from plugin data (reads data/plugins/, writes docs/plugins.html)")
     parser.add_argument("--plugins-beta", action="store_true", help="Build report from plugins beta data (reads data/plugins/beta/, writes docs/plugins-beta.html)")
     args = parser.parse_args()
+
+    if args.current:
+        BASE_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+        (BASE_OUTPUT_DIR / "index.html").write_text(render_current_page(BASE_DATA_DIR), encoding="utf-8")
+        (BASE_OUTPUT_DIR / "animations").mkdir(parents=True, exist_ok=True)
+        (BASE_OUTPUT_DIR / "animations" / "index.html").write_text(render_animations_page(), encoding="utf-8")
+        print("Current and Animations pages updated")
+        return
 
     if args.plugins_beta:
         data_dir = BASE_DATA_DIR / "plugins" / "beta"
@@ -650,7 +794,7 @@ def main():
         is_beta = False
         is_plugins = False
 
-    output_dir = BASE_OUTPUT_DIR
+    output_dir = BASE_OUTPUT_DIR / HISTORY_DIR_NAME
     output_dir.mkdir(parents=True, exist_ok=True)
 
     if is_plugins:

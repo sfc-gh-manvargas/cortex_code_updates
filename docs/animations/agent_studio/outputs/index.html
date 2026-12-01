@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="snowflake-source" content="cortex-agent-authored">
+<title>Agent Studio</title>
+<script type="application/json" id="snowflake-report-metadata">
+{
+  "generated": "2026-11-23",
+  "intent": "Walkthrough: inspecting and optimizing Cortex Agent evaluation results with the CoCo agent-studio skill",
+  "dataSources": [
+    { "type": "file", "path": "../raw/docs_cortex-agents-evaluations.md" },
+    { "type": "file", "path": "../raw/skill_agent_monitor_SKILL.md" },
+    { "type": "file", "path": "../raw/skill_agent_optimize_SKILL.md" },
+    { "type": "file", "path": "../wiki/_index.md" }
+  ],
+  "sections": [
+    { "id": "gpa", "title": "GPA metrics", "dataSources": [{ "type": "file", "path": "../videos/01-gpa.mp4" }] },
+    { "id": "investigate", "title": "investigate-cortex-agent-evals", "dataSources": [{ "type": "file", "path": "../videos/02-investigate.mp4" }], "producerNotes": "Run numbers in the clip are illustrative." },
+    { "id": "optimize", "title": "optimize-cortex-agent", "dataSources": [{ "type": "file", "path": "../videos/03-optimize.mp4" }], "producerNotes": "Targets come from the skill; scores are illustrative." },
+    { "id": "compare", "title": "Compare runs", "dataSources": [{ "type": "file", "path": "../videos/04-compare.mp4" }] },
+    { "id": "prompts", "title": "Try it" }
+  ],
+  "producerNotes": "Clips rendered from ../anim/*.html with agentic-demo-maker (re-run anim/build_scenes.py, then render_html.mjs and encode_media.sh)."
+}
+</script>
+<style>
+body{margin:0;background:#F5F5F5;font-family:Arial,sans-serif;color:#262626;}
+.wrap{max-width:980px;margin:24px auto;background:#FFFFFF;border:1px solid #C8C8C8;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.06);overflow:hidden;}
+.hdr{padding:24px;background:#11567F;border-bottom:3px solid #29B5E8;}
+.hdr-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.hdr h1{margin:0;color:#fff;font-size:22px;letter-spacing:1px;}
+.hdr p{margin:6px 0 0;color:#FFFFFFCC;font-size:12px;}
+.hdr a.back{padding:4px 10px;font-size:11px;font-weight:bold;text-decoration:none;border:1px solid #71D3DC;border-radius:4px;color:#71D3DC;}
+.body{padding:20px 24px 24px;}
+.foot{padding:12px 24px;border-top:1px solid #C8C8C8;font-size:11px;color:#717171;}
+.intro{font-size:13px;margin:0 0 16px;line-height:1.5;}
+.sec{border:1px solid #29B5E8;background:#F0FAFE;border-radius:6px;padding:16px;margin-bottom:16px;}
+.eb{font-size:11px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;color:#29B5E8;}
+.at{font-weight:bold;font-size:15px;color:#11567F;margin:4px 0 10px;}
+video{width:100%;aspect-ratio:16/9;border-radius:6px;background:#000;display:block;}
+.cap{font-size:12px;line-height:1.5;margin:10px 0 0;}
+code{font-size:11px;background:rgba(41,181,232,.12);color:#11567F;padding:1px 5px;border-radius:4px;}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;}
+.card{background:#fff;border:1px solid #C8C8C8;border-radius:6px;padding:12px;font-size:12px;line-height:1.5;}
+.card h3{margin:0 0 6px;font-size:13px;color:#11567F;}
+.card ul{margin:0;padding-left:18px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hdr"><div class="hdr-row"><h1>Agent Studio</h1><a class="back" href="../../index.html">&larr; Animations</a></div><p>Inspect and optimize Cortex Agent evaluations with /agent-studio</p></div>
+<div class="body">
+<p class="intro">After a Cortex Agent evaluation finishes, two agent-studio sub-skills take over. <code>investigate-cortex-agent-evals</code> inspects runs and finds issues in your configuration or data. <code>optimize-cortex-agent</code> uses completed results to suggest and test changes that improve your agent.</p>
+<div class="sec"><div class="eb">Step 1 of 4 &middot; What gets scored</div><div class="at">Judge every step, not just the answer</div><video src="../videos/01-gpa.mp4" muted playsinline preload="metadata" controls></video><p class="cap">Goal-Plan-Action metrics: tool selection accuracy (goal to plan), tool execution accuracy (plan to actions), answer correctness (back to the goal), and logical consistency across the whole loop with no ground truth needed. Add custom LLM-judged metrics for your domain.</p></div>
+<div class="sec"><div class="eb">Step 2 of 4 &middot; investigate-cortex-agent-evals</div><div class="at">Read the run. Find the cause.</div><video src="../videos/02-investigate.mp4" muted playsinline preload="metadata" controls></video><p class="cap">Ask CoCo about a run. It checks run status (records evaluated, failed scores, task state), reads error and warning logs, summarizes each metric, then drills into the weakest records to separate configuration issues (for example, no judge-model access returns scores of 0), data issues (vague ground truth) and real agent failures. Numbers in the clip are illustrative.</p></div>
+<div class="sec"><div class="eb">Step 3 of 4 &middot; optimize-cortex-agent</div><div class="at">Evaluate. Improve. Generalize.</div><video src="../videos/03-optimize.mp4" muted playsinline preload="metadata" controls></video><p class="cap">A resumable loop: baseline eval, split failures into agent-instruction fixes (A) and semantic-view hand-offs (B), improve instructions and re-eval the new <code>VERSION$N</code>, check for overfitting, then generalize. Targets: mean answer correctness above 0.70, then above 0.80. Production agents are optimized on a clone.</p></div>
+<div class="sec"><div class="eb">Step 4 of 4 &middot; Validate</div><div class="at">No Pass becomes a Fail</div><video src="../videos/04-compare.mp4" muted playsinline preload="metadata" controls></video><p class="cap">Compare baseline, improved and generalized runs on the same dataset and metric scope. Any regression sends the wording back for tightening. Because each run re-invokes the agent, run the dataset several times and gate CI/CD on the normal range, not a single score.</p></div>
+<div class="sec"><div class="eb">Try it in CoCo</div><div class="at">Prompts that start each sub-skill</div><div class="cols">
+<div class="card"><h3>Investigate</h3><ul><li>"How did my last eval run on SALES_AGENT do?"</li><li>"Why does run opt_baseline show failed scores?"</li><li>"Show me the lowest-scoring records and their traces."</li></ul></div>
+<div class="card"><h3>Optimize</h3><ul><li>"Optimize SALES_AGENT using my eval dataset."</li><li>"Make this agent production-ready."</li><li>"Check my instructions for overfitting."</li></ul></div>
+<div class="card"><h3>Without CoCo</h3>Snowsight <b>AI &amp; ML &raquo; Agents &raquo; Evaluations</b> (trends, Compare, record traces), or SQL: <code>GET_AI_EVALUATION_DATA</code>, <code>GET_AI_RECORD_TRACE</code>, <code>GET_AI_OBSERVABILITY_LOGS</code>.</div>
+</div></div>
+</div>
+<div class="foot">Skill: <code>/agent-studio</code> &middot; Score it, read it, fix it, prove it</div>
+</div>
+</body>
+</html>

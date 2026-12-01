@@ -1,0 +1,15 @@
+/* Snowflake brand tokens, from the video-editor plugin (improve-demo-video cards.py, Timmy Beckmann 2026-10-15).
+   Flat Snowflake Blue, white logo, Texta (display) + Lato (body). Don't invent new colors or fonts. */
+@font-face { font-family: 'Texta'; src: url('fonts/Texta-Black.woff2') format('woff2'); font-weight: 900; }
+@font-face { font-family: 'Texta'; src: url('fonts/Texta-Bold.woff2') format('woff2'); font-weight: 700; }
+@font-face { font-family: 'Lato'; src: url('fonts/Lato-Regular.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Lato'; src: url('fonts/Lato-Semibold.woff2') format('woff2'); font-weight: 600; }
+:root {
+  --sf-blue: #29B5E8;   /* Snowflake Blue: card backgrounds, the one accent */
+  --sf-black: #000000;
+  --sf-white: #FFFFFF;
+  --sf-ink: #11567F;    /* deep blue for text on white panels */
+  --sf-mist: #F3F8FB;   /* light panel background */
+  --display: 'Texta', 'Lato', sans-serif;
+  --body: 'Lato', -apple-system, sans-serif;
+}
