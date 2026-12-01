@@ -19,6 +19,9 @@ body{margin:0;background:#F5F5F5;font-family:Arial,sans-serif;color:#262626;}
 video{width:100%;aspect-ratio:16/9;border-radius:6px;background:#000;display:block;}
 .cap{font-size:12px;line-height:1.5;margin:10px 0 0;}
 code{font-size:11px;background:rgba(41,181,232,.12);color:#11567F;padding:1px 5px;border-radius:4px;}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:16px;}
+.grid .sec{margin-bottom:0;}
+@media(max-width:700px){.grid{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -26,10 +29,13 @@ code{font-size:11px;background:rgba(41,181,232,.12);color:#11567F;padding:1px 5p
 <div class="hdr"><div class="hdr-row"><h1>Cortex AI Function Studio</h1><a class="back" href="../../index.html">&larr; Animations</a></div><p>Create. Evaluate. Optimize. Ship.</p></div>
 <div class="body">
 <p class="intro">Four workflows from the Cortex AI Function Studio, one short clip each. Build an AI function, measure it against labeled data, search prompts and models for the best cost-quality trade-off, then ship the winner as a governed function.</p>
+<div class="grid">
 <div class="sec"><div class="eb">Step 1 of 4</div><div class="at">Make your AI logic a first-class object</div><video src="../videos/01-create.mp4" muted playsinline preload="metadata" controls></video><p class="cap">Wrap an AI_COMPLETE call in <code>CREATE AI FUNCTION</code>. It becomes a governed object with standard RBAC, discoverable across teams, and callable from SQL like any other function. You pay only for the models it calls.</p></div>
 <div class="sec"><div class="eb">Step 2 of 4</div><div class="at">Prove quality before it ships</div><video src="../videos/02-evaluate.mp4" muted playsinline preload="metadata" controls></video><p class="cap">Run any Cortex AI function against a versioned, labeled dataset (50&ndash;200 rows recommended). Score with exact_match, fuzzy_match, llm_judge or a custom UDF. Results are comparable across candidates, and your function is never modified.</p></div>
 <div class="sec"><div class="eb">Step 3 of 4</div><div class="at">Search prompts &times; models automatically</div><video src="../videos/03-optimize.mp4" muted playsinline preload="metadata" controls></video><p class="cap">Pick a strategy (quality_first, balanced or cost_first) and a budget. The optimizer tests prompt and model combinations across candidates, then shows the quality-versus-cost frontier so you can choose the balance you need.</p></div>
 <div class="sec"><div class="eb">Step 4 of 4</div><div class="at">Ship the winner as a governed function</div><video src="../videos/04-ship.mp4" muted playsinline preload="metadata" controls></video><p class="cap">Promote the best run to a new function with <code>CREATE AI FUNCTION &hellip; FROM EXPERIMENT</code>. Downstream SQL does not change, so you can adopt model upgrades without touching production callers.</p></div>
+</div>
+
 </div>
 <div class="foot">Skill: <code>/cortex-ai-function-studio</code> &middot; Build, prove, tune, ship</div>
 </div>

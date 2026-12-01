@@ -664,7 +664,7 @@ body{{margin:0;background:{STYLES['bg']};font-family:Arial,sans-serif;color:{STY
 <body>
 <div class="wrap">
 <div class="hdr">
-  <div class="hdr-row"><h1>{COCO_ICON} CoCo Skills Pulse</h1>{_site_nav(active, "")}</div>
+  <div class="hdr-row"><h1>{COCO_ICON} CoCo Skills Pulse</h1>{_site_nav(active, "../" if active == "animations" else "")}</div>
   <p>{subtitle}</p>
 </div>
 <div class="body">{body}</div>
