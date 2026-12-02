@@ -1,0 +1,26 @@
+{
+  "date_of": "2026-11-30",
+  "from_version": "1.2.56",
+  "to_version": "1.2.58",
+  "cli_version": "1.2.58",
+  "channel": "stable",
+  "new_skills": [
+    {
+      "name": "context-builder",
+      "description": "Build, curate, and validate Cortex Sense contexts and govern canonical business knowledge in Business Ontology. Use to scope a context, ingest files/tables/dbt/Semantic Views/pbit into a context, define business terms and metrics, declare relationships and representations, review drafts and promotions, manage ontology lifecycle, or test and deploy a built context."
+    },
+    {
+      "name": "snowscope-object-discovery-analytical",
+      "description": "Only use if you are the snowflake-object-discovery subagent, otherwise delegate to it. Workflow for an analytical or data question (a metric, count, rate, trend, breakdown, \"what tables track X\", data to build a dashboard/report, or anything you'd answer with SQL) or a target that is clearly a table, view, or semantic view. Not for a request about a skill, plugin, or Cortex extension, for Marketplace or internal-marketplace data, or for an existing asset to use (an agent, app, or dashboard that already answers the question), even when the topic is analytical."
+    },
+    {
+      "name": "snowscope-object-discovery-general",
+      "description": "Only use if you are the snowflake-object-discovery subagent, otherwise delegate to it. Workflow for finding a specific non-data object (a Cortex Agent, Application Service, Streamlit app, function, database/schema, BI object, business ontology, pipeline object such as a stream, stage, task, or pipe, or a skill, plugin, Cortex extension, or MCP in the account catalog, including \"how do I install X for CoCo\" or \"something from catalog that helps with X\"); for an existing asset to use, such as an agent, app, or dashboard that already answers questions about a topic; and for an untyped, non-analytical lookup, including a bare name."
+    },
+    {
+      "name": "snowscope-object-discovery-marketplace",
+      "description": "Only use if you are the snowflake-object-discovery subagent, otherwise delegate to it. Workflow for Snowflake Marketplace listings, only when the request clearly intends them: \"marketplace\", \"listing\", \"provider\", a dataset to get/buy/subscribe to, external, third-party, or public data, or internal-marketplace / intra-org data products (\"internal marketplace\", \"internal data for <function>\")."
+    }
+  ],
+  "count": 4
+}
