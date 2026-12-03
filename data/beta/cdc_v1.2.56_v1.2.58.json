@@ -1,0 +1,59 @@
+{
+  "detected_date": "2026-11-30",
+  "from_version": "1.2.56",
+  "to_version": "1.2.58",
+  "cli_version": "1.2.58",
+  "channel": "beta",
+  "changes": [
+    {
+      "skill_name": "context-builder",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "data-cleanrooms",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "dynamic-tables-apply-recommendations",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "native-app-provider",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "organization-management",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "snowflake-apps",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "snowflake-notebooks",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "snowscope-object-discovery-analytical",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "snowscope-object-discovery-general",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "snowscope-object-discovery-marketplace",
+      "action": "NEW",
+      "detail": null
+    }
+  ]
+}

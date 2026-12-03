@@ -6,7 +6,7 @@
 
 Documentation and monitoring tools for Snowflake Cortex Code Skills.
 
-- Visit the **[Cortex Skill Pulse](https://sfc-gh-mvargas.github.io/cortex_code_updates/)** live doc site
+- Visit the **[Cortex Skill Pulse](https://sfc-gh-manvargas.github.io/cortex_code_updates/)** live doc site
 
 ## Overview
 
