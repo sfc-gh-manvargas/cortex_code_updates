@@ -2,6 +2,7 @@ import argparse
 import difflib
 import json
 import re
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -740,17 +741,50 @@ document.getElementById('q').addEventListener('input',function(e){
     return _page_shell("CoCo Skills Pulse - Current", f"Current skills as of CLI v{version}", "current", body, css)
 
 
+def _animation_date(href: str) -> str:
+    """Date of the last git commit touching the animation's folder (needs full git history)."""
+    folder = (BASE_OUTPUT_DIR / href).parent
+    if folder.name == "outputs":
+        folder = folder.parent
+    try:
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(folder)],
+                             capture_output=True, text=True, cwd=BASE_OUTPUT_DIR, check=True).stdout.strip()
+    except (subprocess.SubprocessError, OSError):
+        return ""
+    return out
+
+
+def _cli_version_on(date: str) -> str:
+    """Newest skills snapshot version ingested on or before the given date."""
+    best = ("", "")
+    for f in BASE_DATA_DIR.glob("skills_v*.json"):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        ing = d.get("ingestion_date", "")
+        if ing and ing <= date and ing >= best[0]:
+            best = (ing, d.get("cli_version", ""))
+    return best[1]
+
+
 def render_animations_page() -> str:
     cards = ""
     for key, (label, href) in ANIMATED_SKILLS.items():
+        date = _animation_date(href)
+        ver = _cli_version_on(date) if date else ""
+        meta = ""
+        if date:
+            meta = f'<div class="meta">Created {date}' + (f' &middot; CoCo CLI v{ver}' if ver else '') + '</div>'
         cards += (f'<a class="acard" href="{href.replace("animations/", "", 1)}" target="_blank" rel="noopener">'
-                  f'<div class="at">{label}</div><code>{key}</code><div class="go">Open walkthrough &rarr;</div></a>')
+                  f'<div class="at">{label}</div><code>{key}</code>{meta}<div class="go">Open walkthrough &rarr;</div></a>')
     css = f"""
 .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;}}
 .acard{{display:block;border:1px solid {STYLES['accent']};background:#F0FAFE;border-radius:6px;padding:16px;text-decoration:none;color:{STYLES['text']};}}
 .acard:hover{{box-shadow:0 2px 8px rgba(0,0,0,.12);}}
 .at{{font-weight:bold;font-size:15px;color:{STYLES['heading']};margin-bottom:4px;}}
 .acard code{{font-size:11px;color:{STYLES['muted']};}}
+.meta{{margin-top:6px;font-size:11px;color:{STYLES['muted']};}}
 .go{{margin-top:10px;font-size:12px;color:{STYLES['accent']};font-weight:bold;}}
 """
     body = '<p style="font-size:13px;margin:0 0 16px;">Videos and animations for skills that have a walkthrough.</p>' + f'<div class="grid">{cards}</div>'
