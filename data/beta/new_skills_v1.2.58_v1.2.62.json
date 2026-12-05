@@ -1,0 +1,14 @@
+{
+  "date_of": "2026-12-05",
+  "from_version": "1.2.58",
+  "to_version": "1.2.62",
+  "cli_version": "1.2.62",
+  "channel": "beta",
+  "new_skills": [
+    {
+      "name": "dashboard",
+      "description": "Produces a **`.dash` file** (a `DashboardSpec` JSON object) \u2014 an interactive Snowsight dashboard of chart, table, and text tiles. **Not for** Streamlit apps (`.py` \u2192 `streamlit-in-workspaces`), HTML reports (`.html` \u2192 `html-authoring`), Workspace notebooks (`.ipynb` \u2192 `snowflake-notebooks`), Snow Trellis jam boards (`.jamb` \u2192 `jam-board`), or chart-styling blocks (\u2192 `cortex-chart-customization`). **Load this skill** to create, modify, or save a dashboard \u2014 single-chart dashboards, KPI scorecards, anything mentioning a `.dash` file or `DashboardSpec`, and **conversion / source-reference requests** whose target is a dashboard (e.g. \"create a dashboard from this notebook\", \"convert my streamlit app to a dashboard\", \"a dashboard with a static view from this Streamlit app\", \"a dashboard like our React app's overview\"). The output is always a `.dash`, never a modified `.py` / `.html` / `.ipynb`. **An app (Streamlit, React, any web/BI app) named as a source or comparison is the thing to read, not build** \u2014 a static, read-only view of what an app shows is a dashboard. Triggers: dashboard, create/build/modify/update/fix dashboard, add tile, change chart, KPI dashboard, KPI report, executive report, overview/sales/performance/metrics dashboard, data overview, visualizations, dashboard layout, DashboardSpec, .dash file, dashboard.dash, save dashboard, convert to dashboard, rebuild as dashboard, dashboard version of, notebook/streamlit/html report to dashboard, dashboard from a streamlit or react app, static view from an app, generate a dashboard from a Tableau workbook (`.twb` / `.twbx`) or Power BI file (`.pbix` / `.pbit`), drill-down, drill into, drillable bar or pie chart, hierarchy, expandable table, tree table, synchronized hover, crosshair, hover guide across charts."
+    }
+  ],
+  "count": 1
+}
