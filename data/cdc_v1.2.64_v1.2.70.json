@@ -1,0 +1,34 @@
+{
+  "detected_date": "2026-12-11",
+  "from_version": "1.2.64",
+  "to_version": "1.2.70",
+  "cli_version": "1.2.70",
+  "channel": "stable",
+  "changes": [
+    {
+      "skill_name": "dynamic-tables-apply-recommendations",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "integrations",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "provider-onboarding-v2",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "snowscope-object-discovery-analytical",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "snowscope-object-discovery-general",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    }
+  ]
+}
