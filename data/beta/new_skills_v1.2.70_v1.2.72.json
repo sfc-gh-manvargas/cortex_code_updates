@@ -1,0 +1,14 @@
+{
+  "date_of": "2026-12-15",
+  "from_version": "1.2.70",
+  "to_version": "1.2.72",
+  "cli_version": "1.2.72",
+  "channel": "beta",
+  "new_skills": [
+    {
+      "name": "snowpark-python",
+      "description": "**[REQUIRED]** Use for ALL Snowpark Python work: Session/DataFrame pipelines, transforming data, loading files, Python UDFs/UDTFs/UDAFs, stored procedures, `CREATE FUNCTION`/`CREATE PROCEDURE ... LANGUAGE PYTHON` (including handlers in `.sql` files), deployment, debugging, and observability. MUST invoke this skill even for simple DataFrame work because Snowflake semantics differ from pandas (NULL handling, division by zero, GREATEST, datediff, type casting). Always load it before writing Snowpark Python. If `LANGUAGE PYTHON` DDL appears in the request or an inspected file, invoke both `snowpark-python` and `sql-author` before answering or editing. Never handle those Python-handler requests directly without loading both skills. Triggers: Snowpark, snowflake.snowpark, DataFrame, get_active_session, Session.builder, pipeline, ETL, ingest, transform, UDF, UDTF, UDAF, stored procedure, LANGUAGE PYTHON, Python handler, event table, profiler, observability. Do not use for generic Python or pandas-only scripts, or handlers whose LANGUAGE is SQL, JAVA, JAVASCRIPT, or SCALA."
+    }
+  ],
+  "count": 1
+}

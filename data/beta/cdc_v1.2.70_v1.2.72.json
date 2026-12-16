@@ -1,0 +1,39 @@
+{
+  "detected_date": "2026-12-15",
+  "from_version": "1.2.70",
+  "to_version": "1.2.72",
+  "cli_version": "1.2.72",
+  "channel": "beta",
+  "changes": [
+    {
+      "skill_name": "cortex-code-guide",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "data-cleanrooms",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "data-quality",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "dcm",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "snowpark-python",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "snowpark",
+      "action": "DELETED",
+      "detail": null
+    }
+  ]
+}
