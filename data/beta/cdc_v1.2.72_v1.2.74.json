@@ -1,0 +1,44 @@
+{
+  "detected_date": "2026-12-18",
+  "from_version": "1.2.72",
+  "to_version": "1.2.74",
+  "cli_version": "1.2.74",
+  "channel": "beta",
+  "changes": [
+    {
+      "skill_name": "ai-gateway-traces",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "bi-migration",
+      "action": "NEW",
+      "detail": null
+    },
+    {
+      "skill_name": "metadata-connections",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "snowscope-object-discovery-analytical",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "snowscope-object-discovery-general",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "snowscope-object-discovery-marketplace",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    },
+    {
+      "skill_name": "spark-migration",
+      "action": "MODIFIED",
+      "detail": "description_changed"
+    }
+  ]
+}

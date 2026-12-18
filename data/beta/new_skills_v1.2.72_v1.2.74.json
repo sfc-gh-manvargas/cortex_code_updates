@@ -1,0 +1,18 @@
+{
+  "date_of": "2026-12-18",
+  "from_version": "1.2.72",
+  "to_version": "1.2.74",
+  "cli_version": "1.2.74",
+  "channel": "beta",
+  "new_skills": [
+    {
+      "name": "ai-gateway-traces",
+      "description": "Query and debug AI Gateway telemetry in AGENT_TRACE_TABLE. Use for ANY question about traffic routed THROUGH an AI Gateway, whatever the caller -- coding harnesses, SDK clients, BYO apps, agents, and MCP servers all route through it: prompt cache hit rate, cache efficiency, model mix, harness mix, cost or token spikes, time to first token (TTFT), latency decomposition, error and status-code mix, and token/request/cost attribution by team, application, agent, or model. Triggers: AI Gateway, aigateway, AGENT_TRACE_TABLE, gateway traces, gateway spans, gen_ai attributes, cache hit rate dropped, prompt cache efficiency, cache_read, model mix changed, harness mix, which harness, claude code traffic, opencode traffic, BYO app traffic, MCP traffic through the gateway, TTFT, time to first token, token attribution, who is burning tokens, which team is spending the most tokens, gateway cost spike, gateway 400/404/503, gateway error rate. NOT for debugging a Cortex Agent's reasoning, tool selection, or eval results (that is agent-studio, which reads AI_OBSERVABILITY_EVENTS), NOT for Snowflake credit/chargeback/budget questions (that is cost-intelligence, which reads ACCOUNT_USAGE), NOT for event table or telemetry-level configuration (that is event-table), and NOT for instrumenting your own app with TruLens (that is trulens-instrumentation)."
+    },
+    {
+      "name": "bi-migration",
+      "description": "Guide a customer through migrating their existing BI content to Snowflake, for both AI and BI. Use when someone wants to move dashboards, reports, or metrics off their current BI tool and rebuild them natively in Snowflake, or asks where to start with a BI migration. Starts from the BI models already ingested by a Horizon Catalog connection, with exported files as the fallback; builds the semantic layer first, then the agents and dashboards that read from it. Use for BI migration, migrating off Tableau, migrating off Power BI, migrating off Looker, migrating from a Horizon Catalog connector, moving dashboards to Snowflake, rebuilding reports in Snowflake, replacing a dashboard with an agent, reviewing dropped calculations and migration handoffs, and deciding what to migrate first. Do not use for building or editing a dashboard that is not a migration, for repointing an existing BI tool at Snowflake while keeping that tool, for SQL dialect conversion, or for data warehouse or pipeline migration."
+    }
+  ],
+  "count": 2
+}
